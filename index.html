@@ -1,91 +1,244 @@
-
-<h2 class="sr-only">Leverage Homes LiveVox Market Intelligence Dashboard — 164,516 records, 51 ZIP codes, May 2026 campaign analysis with burn scores, connect rates, cadence recommendations, and data decay model</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leverage LiveVox Intel · May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-.app{padding:1.5rem 0;font-family:var(--font-sans)}
-.hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);gap:12px;flex-wrap:wrap}
-.hdr-left .logo{font-size:16px;font-weight:500}.logo span{color:#1D9E75}
-.hdr-left p{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
-.nav{display:flex;gap:3px;flex-wrap:wrap}
-.nb{background:transparent;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 11px;font-size:12px;cursor:pointer;color:var(--color-text-secondary)}
-.nb.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-secondary)}
-.sec{display:none}.sec.active{display:block}
-.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-bottom:1.5rem}
-.m{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:11px 13px}
-.m label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:3px}
-.m .v{font-size:20px;font-weight:500}
-.m .s{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
-.tw{overflow-x:auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:1.5rem}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{text-align:left;padding:8px 10px;font-size:11px;font-weight:500;color:var(--color-text-secondary);background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap;cursor:pointer;user-select:none}
-th:hover{color:var(--color-text-primary)}
-td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--color-background-secondary)}
-.tb{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500}
-.t1{background:#E1F5EE;color:#085041}.t2{background:#E6F1FB;color:#0C447C}
-.t3{background:#FAEEDA;color:#633806}.t4{background:#FCEBEB;color:#791F1F}
-.sb{display:flex;align-items:center;gap:6px}
-.sb .b{height:5px;border-radius:3px;background:var(--color-border-tertiary);flex:1;min-width:36px;overflow:hidden}
-.sb .f{height:100%;border-radius:3px}
-.sn{font-size:12px;font-weight:500;min-width:26px;text-align:right}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
-.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
-.ct{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px}
-.al{border-radius:var(--border-radius-md);padding:9px 12px;font-size:12px;margin-bottom:1rem;display:flex;gap:8px;align-items:flex-start}
-.aw{background:#FAEEDA;color:#633806;border:0.5px solid #FAC775}
-.ai{background:#E6F1FB;color:#0C447C;border:0.5px solid #B5D4F4}
-.as{background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB}
-.ad{background:#FCEBEB;color:#791F1F;border:0.5px solid #F7C1C1}
-.cw{position:relative;width:100%;height:200px}
-.cw2{position:relative;width:100%;height:160px}
-.fl{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
-.fl select,.fl input{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 9px;font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)}
-.st{font-size:14px;font-weight:500;margin-bottom:.75rem}
-.rec-badge{font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md)}
-.r1{background:#E1F5EE;color:#085041}
-.r2{background:#E6F1FB;color:#0C447C}
-.r3{background:#FAEEDA;color:#633806}
-.r4{background:#FCEBEB;color:#791F1F}
-.r5{background:#FAEEDA;color:#633806}
-.clsb{display:inline-block;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:500;text-align:center;line-height:20px}
-.ca{background:#E1F5EE;color:#085041}.cb{background:#E6F1FB;color:#0C447C}.cc{background:#FAEEDA;color:#633806}
-.drow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
-.drow:last-child{border-bottom:none}
-.lgd{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-size:11px;color:var(--color-text-secondary)}
-.lgd span{display:flex;align-items:center;gap:4px}
-.lgd .sq{width:10px;height:10px;border-radius:2px}
-</style>
+:root {
+  --bg: #f0f3f7;
+  --bg-card: #ffffff;
+  --bg-nav: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #c8d3e0;
+  --text-primary: #0d2137;
+  --text-secondary: #4a6278;
+  --text-tertiary: #8fa3b4;
+  --green: #1ece8a;
+  --green-dark: #13a86e;
+  --green-dim: rgba(30,206,138,0.10);
+  --blue: #3b82c4;
+  --blue-dim: rgba(59,130,196,0.10);
+  --orange: #e8922a;
+  --orange-dim: rgba(232,146,42,0.10);
+  --red: #dc4545;
+  --red-dim: rgba(220,69,69,0.10);
+  --navy-1: #0a2035;
+  --navy-2: #0d3a52;
+  --font: 'Inter', -apple-system, sans-serif;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 4px rgba(13,33,55,0.07), 0 4px 16px rgba(13,33,55,0.05);
+  --shadow-hover: 0 4px 12px rgba(13,33,55,0.1), 0 12px 32px rgba(13,33,55,0.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text-primary); font-family: var(--font); min-height: 100vh; -webkit-font-smoothing: antialiased; }
 
-<div class="app">
-<div class="hdr">
-  <div class="hdr-left">
-    <div class="logo">Leverage <span>LiveVox Intel</span></div>
-    <p>May 2026 campaign · 164,516 records · 51 ZIPs · 5 counties · NJ</p>
+/* ── PAGE ── */
+.page { max-width: 1400px; margin: 0 auto; padding: 0 28px 60px; }
+
+/* ── HEADER ── */
+.hdr {
+  background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
+  padding: 18px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+}
+.logo { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; color: #fff; display: flex; align-items: center; gap: 8px; }
+.logo-icon { width: 28px; height: 28px; background: var(--green); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.logo .accent { color: var(--green); }
+.hdr-sub { font-size: 11.5px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+/* ── NAV ── */
+.nav-wrap { display: flex; gap: 3px; flex-wrap: wrap; }
+.nb {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px; padding: 7px 15px; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; color: rgba(255,255,255,0.65); font-family: var(--font);
+  transition: all 0.16s ease; white-space: nowrap;
+}
+.nb:hover { background: rgba(255,255,255,0.13); color: #fff; }
+.nb.active { background: var(--green); border-color: var(--green); color: #0a2035; font-weight: 600; }
+
+/* ── BODY ── */
+.body-wrap { max-width: 1400px; margin: 0 auto; padding: 0 28px 60px; }
+
+/* ── SECTIONS ── */
+.sec { display: none; padding-top: 28px; }
+.sec.active { display: block; animation: fadeUp 0.24s cubic-bezier(0.22,0.61,0.36,1) both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── METRIC CARDS ── */
+.mg { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.m {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  padding: 18px 16px 14px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.m::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), #3b82c4);
+}
+.m:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.m label { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.6px; }
+.m .v { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--text-primary); }
+.m .s { font-size: 11px; color: var(--text-tertiary); margin-top: 6px; }
+
+/* ── CONTENT CARDS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+@media (max-width: 900px) { .g2 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 24px; box-shadow: var(--shadow); transition: box-shadow 0.18s; }
+.card:hover { box-shadow: var(--shadow-hover); }
+.ct { font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.7px; }
+
+/* ── TABLES ── */
+.tw { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 22px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 11px 14px; font-size: 10.5px; font-weight: 700;
+  color: var(--text-secondary); background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap; cursor: pointer; user-select: none;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  transition: color 0.12s, background 0.12s;
+}
+th:hover { color: var(--text-primary); background: #f0f4f8; }
+td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; color: var(--text-primary); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+
+/* ── BADGES ── */
+.tb { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.t1 { background: rgba(30,206,138,0.12); color: #0d8a58; border: 1px solid rgba(30,206,138,0.3); }
+.t2 { background: rgba(59,130,196,0.10); color: #1a5c96; border: 1px solid rgba(59,130,196,0.25); }
+.t3 { background: rgba(232,146,42,0.10); color: #a05e12; border: 1px solid rgba(232,146,42,0.25); }
+.t4 { background: rgba(220,69,69,0.10); color: #b03030; border: 1px solid rgba(220,69,69,0.25); }
+
+/* ── REC BADGES ── */
+.rec-badge { font-size: 11px; padding: 3px 9px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
+.r1 { background: rgba(30,206,138,0.10); color: #0d8a58; }
+.r2 { background: rgba(59,130,196,0.10); color: #1a5c96; }
+.r3 { background: rgba(232,146,42,0.10); color: #a05e12; }
+.r4 { background: rgba(220,69,69,0.10); color: #b03030; }
+.r5 { background: rgba(232,146,42,0.10); color: #a05e12; }
+
+/* ── SCORE BARS ── */
+.sb { display: flex; align-items: center; gap: 8px; }
+.sb .b { height: 6px; border-radius: 3px; background: #e8edf3; flex: 1; min-width: 44px; overflow: hidden; }
+.sb .f { height: 100%; border-radius: 3px; }
+.sn { font-size: 12px; font-weight: 700; min-width: 28px; text-align: right; }
+
+/* ── ALERTS ── */
+.al { border-radius: var(--radius); padding: 13px 16px; font-size: 13px; margin-bottom: 18px; display: flex; gap: 10px; align-items: flex-start; border-left: 3px solid; line-height: 1.55; }
+.aw { background: rgba(232,146,42,0.07); color: #7a4a10; border-left-color: var(--orange); }
+.ai { background: rgba(59,130,196,0.07); color: #1a4a78; border-left-color: var(--blue); }
+.as { background: rgba(30,206,138,0.07); color: #0a5e3e; border-left-color: var(--green); }
+.ad { background: rgba(220,69,69,0.07); color: #8a2020; border-left-color: var(--red); }
+
+/* ── FILTERS ── */
+.fl { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+.fl select, .fl input {
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  padding: 7px 11px; font-size: 12px; background: var(--bg-card);
+  color: var(--text-primary); font-family: var(--font); cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.fl select:hover, .fl select:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(30,206,138,0.12); }
+
+/* ── SECTION TITLE ── */
+.st { font-size: 16px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.3px; color: var(--text-primary); }
+
+/* ── DIVIDER ROWS ── */
+.drow { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; transition: background 0.1s; }
+.drow:last-child { border-bottom: none; }
+
+/* ── CHARTS ── */
+.cw { position: relative; width: 100%; height: 200px; }
+.cw2 { position: relative; width: 100%; height: 165px; }
+
+/* ── DARK BAND (matches site footer style) ── */
+.dark-band {
+  background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
+  border-radius: var(--radius-lg); padding: 22px 24px; margin-bottom: 22px;
+  color: #fff; box-shadow: var(--shadow);
+}
+.dark-band .ct { color: rgba(255,255,255,0.55); }
+.dark-band .drow { border-bottom-color: rgba(255,255,255,0.08); color: #fff; }
+
+/* ── CLASS BADGES ── */
+.clsb { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; }
+.ca { background: rgba(30,206,138,0.12); color: #0d8a58; }
+.cb { background: rgba(59,130,196,0.10); color: #1a5c96; }
+.cc { background: rgba(232,146,42,0.10); color: #a05e12; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8d3de; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a0b0be; }
+
+/* ── PAGE TITLE BAR ── */
+.page-title-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div>
+    <div class="logo">
+      <div class="logo-icon">⌂</div>
+      Leverage <span class="accent">&nbsp;Homes</span>
+    </div>
+    <div class="hdr-sub">LiveVox Intel &nbsp;·&nbsp; May 2026 campaign &nbsp;·&nbsp; 164,516 records &nbsp;·&nbsp; 51 ZIPs &nbsp;·&nbsp; NJ</div>
   </div>
-  <div class="nav">
+  <nav class="nav-wrap">
     <button class="nb active" onclick="show('dash')">Dashboard</button>
     <button class="nb" onclick="show('zip')">ZIP Scores</button>
     <button class="nb" onclick="show('burn')">Burn / Fatigue</button>
     <button class="nb" onclick="show('cadence')">Cadence Plan</button>
     <button class="nb" onclick="show('decay')">Decay Model</button>
     <button class="nb" onclick="show('county')">County / Source</button>
-  </div>
-</div>
-<div id="dash" class="sec active"></div>
-<div id="zip" class="sec"></div>
-<div id="burn" class="sec"></div>
-<div id="cadence" class="sec"></div>
-<div id="decay" class="sec"></div>
-<div id="county" class="sec"></div>
+  </nav>
+</header>
+
+<div class="body-wrap">
+  <div id="dash" class="sec active"></div>
+  <div id="zip"  class="sec"></div>
+  <div id="burn" class="sec"></div>
+  <div id="cadence" class="sec"></div>
+  <div id="decay"   class="sec"></div>
+  <div id="county"  class="sec"></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const D = {"zips":[{"zip":"07206","city":"Elizabethport","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1634,"connected":62,"voicemail":1303,"no_answer":178,"bad_number":5,"dnc_nq":8,"appt":0,"uncalled":78,"conn_rate":0.038,"vm_rate":0.7975,"na_rate":0.1089,"bn_rate":0.0031,"dnc_rate":0.0049,"no_contact_rate":0.9064,"uncalled_rate":0.0477,"pct_old":0.0,"days_since_call":3,"avg_data_age_days":499,"avg_prop_score":0.33,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":46.4,"fatigue":80.8,"fresh_score":66.5,"market_score":88.4,"tier":1,"cadence":"14\u201321 days","rec":"Standard cadence \u2014 maintain plan","wk_vol":163},{"zip":"07002","city":"Bayonne","county":"Hudson","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":7486,"connected":290,"voicemail":5978,"no_answer":870,"bad_number":14,"dnc_nq":22,"appt":1,"uncalled":312,"conn_rate":0.0387,"vm_rate":0.7985,"na_rate":0.1162,"bn_rate":0.0019,"dnc_rate":0.0029,"no_contact_rate":0.9147,"uncalled_rate":0.0417,"pct_old":0.5652,"days_since_call":3,"avg_data_age_days":685,"avg_prop_score":0.37,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":85.1,"fresh_score":49.1,"market_score":85.0,"tier":1,"cadence":"14\u201321 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":748},{"zip":"07204","city":"Roselle Park","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1875,"connected":109,"voicemail":1536,"no_answer":192,"bad_number":6,"dnc_nq":4,"appt":0,"uncalled":28,"conn_rate":0.0581,"vm_rate":0.8192,"na_rate":0.1024,"bn_rate":0.0032,"dnc_rate":0.0021,"no_contact_rate":0.9216,"uncalled_rate":0.0149,"pct_old":0.7643,"days_since_call":3,"avg_data_age_days":878,"avg_prop_score":0.29,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":71.3,"fatigue":87.5,"fresh_score":52.9,"market_score":82.2,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":187},{"zip":"07524","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1138,"connected":40,"voicemail":885,"no_answer":153,"bad_number":4,"dnc_nq":1,"appt":0,"uncalled":55,"conn_rate":0.0351,"vm_rate":0.7776,"na_rate":0.1344,"bn_rate":0.0035,"dnc_rate":0.0009,"no_contact_rate":0.912,"uncalled_rate":0.0483,"pct_old":0.5237,"days_since_call":3,"avg_data_age_days":625,"avg_prop_score":0.14,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":51.0,"market_score":80.8,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":113},{"zip":"07522","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1896,"connected":66,"voicemail":1488,"no_answer":246,"bad_number":9,"dnc_nq":1,"appt":0,"uncalled":86,"conn_rate":0.0348,"vm_rate":0.7848,"na_rate":0.1297,"bn_rate":0.0047,"dnc_rate":0.0005,"no_contact_rate":0.9145,"uncalled_rate":0.0454,"pct_old":0.5774,"days_since_call":3,"avg_data_age_days":699,"avg_prop_score":0.13,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.4,"fatigue":84.7,"fresh_score":47.0,"market_score":80.3,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":113},{"zip":"07504","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1396,"connected":49,"voicemail":1077,"no_answer":190,"bad_number":5,"dnc_nq":2,"appt":0,"uncalled":73,"conn_rate":0.0351,"vm_rate":0.7715,"na_rate":0.1361,"bn_rate":0.0036,"dnc_rate":0.0014,"no_contact_rate":0.9076,"uncalled_rate":0.0523,"pct_old":0.5364,"days_since_call":3,"avg_data_age_days":633,"avg_prop_score":0.13,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":50.5,"market_score":80.0,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":139},{"zip":"07514","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1936,"connected":67,"voicemail":1537,"no_answer":258,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":68,"conn_rate":0.0346,"vm_rate":0.7938,"na_rate":0.1333,"bn_rate":0.0031,"dnc_rate":0.0,"no_contact_rate":0.9271,"uncalled_rate":0.0351,"pct_old":0.5498,"days_since_call":3,"avg_data_age_days":652,"avg_prop_score":0.12,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.5,"fatigue":84.8,"fresh_score":48.6,"market_score":79.5,"tier":2,"cadence":"30\u201345 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":116},{"zip":"07012","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":2167,"connected":86,"voicemail":1773,"no_answer":255,"bad_number":8,"dnc_nq":3,"appt":0,"uncalled":42,"conn_rate":0.0397,"vm_rate":0.8183,"na_rate":0.1177,"bn_rate":0.0037,"dnc_rate":0.0014,"no_contact_rate":0.936,"uncalled_rate":0.0194,"pct_old":0.7424,"days_since_call":3,"avg_data_age_days":862,"avg_prop_score":0.35,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.3,"fatigue":87.2,"fresh_score":47.2,"market_score":79.3,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":216},{"zip":"07062","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2241,"connected":71,"voicemail":1802,"no_answer":276,"bad_number":5,"dnc_nq":3,"appt":0,"uncalled":84,"conn_rate":0.0317,"vm_rate":0.8041,"na_rate":0.1232,"bn_rate":0.0022,"dnc_rate":0.0013,"no_contact_rate":0.9273,"uncalled_rate":0.0375,"pct_old":0.7298,"days_since_call":3,"avg_data_age_days":851,"avg_prop_score":0.27,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.4,"fatigue":86.8,"fresh_score":42.8,"market_score":78.1,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":134},{"zip":"07107","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2266,"connected":73,"voicemail":1810,"no_answer":281,"bad_number":7,"dnc_nq":1,"appt":0,"uncalled":94,"conn_rate":0.0322,"vm_rate":0.7988,"na_rate":0.1241,"bn_rate":0.0031,"dnc_rate":0.0004,"no_contact_rate":0.9229,"uncalled_rate":0.0415,"pct_old":0.4797,"days_since_call":3,"avg_data_age_days":581,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.3,"fatigue":84.0,"fresh_score":47.0,"market_score":78.0,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":135},{"zip":"07304","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4069,"connected":135,"voicemail":3210,"no_answer":513,"bad_number":12,"dnc_nq":3,"appt":0,"uncalled":196,"conn_rate":0.0332,"vm_rate":0.789,"na_rate":0.1261,"bn_rate":0.003,"dnc_rate":0.0007,"no_contact_rate":0.9151,"uncalled_rate":0.0482,"pct_old":0.4912,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.2,"fatigue":84.6,"fresh_score":42.8,"market_score":77.5,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":244},{"zip":"07032","city":"Kearny","county":"Hudson","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":5343,"connected":165,"voicemail":4260,"no_answer":630,"bad_number":15,"dnc_nq":8,"appt":0,"uncalled":265,"conn_rate":0.0309,"vm_rate":0.7974,"na_rate":0.1179,"bn_rate":0.0028,"dnc_rate":0.0015,"no_contact_rate":0.9153,"uncalled_rate":0.0496,"pct_old":0.4912,"days_since_call":3,"avg_data_age_days":583,"avg_prop_score":0.28,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.1,"fatigue":84.5,"fresh_score":43.4,"market_score":77.5,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":320},{"zip":"07013","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":3888,"connected":143,"voicemail":3138,"no_answer":453,"bad_number":12,"dnc_nq":5,"appt":0,"uncalled":137,"conn_rate":0.0368,"vm_rate":0.8073,"na_rate":0.1165,"bn_rate":0.0031,"dnc_rate":0.0013,"no_contact_rate":0.9238,"uncalled_rate":0.0352,"pct_old":0.7409,"days_since_call":3,"avg_data_age_days":875,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.3,"fatigue":86.8,"fresh_score":44.3,"market_score":77.3,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":388},{"zip":"07011","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":3466,"connected":127,"voicemail":2799,"no_answer":398,"bad_number":10,"dnc_nq":3,"appt":0,"uncalled":129,"conn_rate":0.0366,"vm_rate":0.8076,"na_rate":0.1148,"bn_rate":0.0029,"dnc_rate":0.0009,"no_contact_rate":0.9224,"uncalled_rate":0.0372,"pct_old":0.7388,"days_since_call":3,"avg_data_age_days":869,"avg_prop_score":0.23,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":71.4,"fatigue":87.2,"fresh_score":41.9,"market_score":77.3,"tier":1,"cadence":"14\u201321 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":346},{"zip":"07307","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4189,"connected":135,"voicemail":3357,"no_answer":509,"bad_number":10,"dnc_nq":1,"appt":0,"uncalled":177,"conn_rate":0.0322,"vm_rate":0.8015,"na_rate":0.1215,"bn_rate":0.0024,"dnc_rate":0.0002,"no_contact_rate":0.923,"uncalled_rate":0.0423,"pct_old":0.4868,"days_since_call":3,"avg_data_age_days":586,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":41.7,"market_score":77.2,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":251},{"zip":"07083","city":"Union","county":"Union","cls":"B","priority":"3","desirable":"Desirable","region":"","total":6878,"connected":224,"voicemail":5571,"no_answer":741,"bad_number":16,"dnc_nq":7,"appt":1,"uncalled":319,"conn_rate":0.0326,"vm_rate":0.8099,"na_rate":0.1077,"bn_rate":0.0023,"dnc_rate":0.001,"no_contact_rate":0.9176,"uncalled_rate":0.0464,"pct_old":0.4885,"days_since_call":3,"avg_data_age_days":587,"avg_prop_score":0.24,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.2,"fresh_score":37.7,"market_score":76.0,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":412},{"zip":"07109","city":"Belleville","county":"Essex","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":6695,"connected":200,"voicemail":5362,"no_answer":810,"bad_number":26,"dnc_nq":5,"appt":0,"uncalled":292,"conn_rate":0.0299,"vm_rate":0.8009,"na_rate":0.121,"bn_rate":0.0039,"dnc_rate":0.0007,"no_contact_rate":0.9219,"uncalled_rate":0.0436,"pct_old":0.5029,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":64.3,"fatigue":85.1,"fresh_score":39.7,"market_score":74.3,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":401},{"zip":"07306","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3839,"connected":117,"voicemail":3082,"no_answer":477,"bad_number":11,"dnc_nq":1,"appt":0,"uncalled":151,"conn_rate":0.0305,"vm_rate":0.8028,"na_rate":0.1243,"bn_rate":0.0029,"dnc_rate":0.0003,"no_contact_rate":0.9271,"uncalled_rate":0.0393,"pct_old":0.4937,"days_since_call":3,"avg_data_age_days":596,"avg_prop_score":0.11,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.6,"fatigue":84.4,"fresh_score":38.4,"market_score":73.8,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":230},{"zip":"07055","city":"Passaic","county":"Passaic","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":2592,"connected":79,"voicemail":2103,"no_answer":313,"bad_number":10,"dnc_nq":2,"appt":0,"uncalled":85,"conn_rate":0.0305,"vm_rate":0.8113,"na_rate":0.1208,"bn_rate":0.0039,"dnc_rate":0.0008,"no_contact_rate":0.9321,"uncalled_rate":0.0328,"pct_old":0.5002,"days_since_call":3,"avg_data_age_days":604,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":65.1,"fatigue":85.6,"fresh_score":38.4,"market_score":72.9,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":155},{"zip":"07305","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":7590,"connected":225,"voicemail":6076,"no_answer":980,"bad_number":22,"dnc_nq":5,"appt":0,"uncalled":282,"conn_rate":0.0297,"vm_rate":0.8006,"na_rate":0.1291,"bn_rate":0.0029,"dnc_rate":0.0007,"no_contact_rate":0.9297,"uncalled_rate":0.0372,"pct_old":0.4816,"days_since_call":3,"avg_data_age_days":578,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.4,"fatigue":84.8,"fresh_score":35.2,"market_score":72.0,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":455},{"zip":"07065","city":"Rahway","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":4699,"connected":96,"voicemail":3862,"no_answer":565,"bad_number":10,"dnc_nq":7,"appt":0,"uncalled":159,"conn_rate":0.0204,"vm_rate":0.8219,"na_rate":0.1202,"bn_rate":0.0021,"dnc_rate":0.0015,"no_contact_rate":0.9421,"uncalled_rate":0.0338,"pct_old":0.4891,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.28,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.4,"fresh_score":32.4,"market_score":71.6,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":281},{"zip":"07208","city":"Elizabeth","county":"Union","cls":"C","priority":"1","desirable":"Desirable","region":"","total":3999,"connected":98,"voicemail":3222,"no_answer":545,"bad_number":11,"dnc_nq":1,"appt":0,"uncalled":122,"conn_rate":0.0245,"vm_rate":0.8057,"na_rate":0.1363,"bn_rate":0.0028,"dnc_rate":0.0003,"no_contact_rate":0.942,"uncalled_rate":0.0305,"pct_old":0.4885,"days_since_call":3,"avg_data_age_days":588,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.4,"fatigue":84.4,"fresh_score":28.6,"market_score":68.7,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":239},{"zip":"07111","city":"Irvington","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":5000,"connected":140,"voicemail":4003,"no_answer":636,"bad_number":17,"dnc_nq":2,"appt":0,"uncalled":202,"conn_rate":0.028,"vm_rate":0.8006,"na_rate":0.1272,"bn_rate":0.0034,"dnc_rate":0.0004,"no_contact_rate":0.9278,"uncalled_rate":0.0404,"pct_old":0.4907,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.9,"fatigue":84.6,"fresh_score":27.9,"market_score":67.0,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":300},{"zip":"07052","city":"West Orange","county":"Essex","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":8032,"connected":240,"voicemail":6519,"no_answer":943,"bad_number":22,"dnc_nq":11,"appt":0,"uncalled":297,"conn_rate":0.0299,"vm_rate":0.8115,"na_rate":0.1174,"bn_rate":0.0027,"dnc_rate":0.0014,"no_contact_rate":0.9289,"uncalled_rate":0.037,"pct_old":0.4843,"days_since_call":3,"avg_data_age_days":581,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.1,"fatigue":84.6,"fresh_score":32.6,"market_score":67.0,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":481},{"zip":"07003","city":"Bloomfield","county":"Essex","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":8526,"connected":248,"voicemail":6915,"no_answer":1011,"bad_number":24,"dnc_nq":14,"appt":1,"uncalled":314,"conn_rate":0.0291,"vm_rate":0.8112,"na_rate":0.1186,"bn_rate":0.0028,"dnc_rate":0.0016,"no_contact_rate":0.9298,"uncalled_rate":0.0368,"pct_old":0.4861,"days_since_call":3,"avg_data_age_days":582,"avg_prop_score":0.25,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.7,"fresh_score":30.6,"market_score":65.1,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":511},{"zip":"07202","city":"Elizabeth","county":"Union","cls":"C","priority":"1","desirable":"Desirable","region":"","total":3552,"connected":89,"voicemail":2871,"no_answer":473,"bad_number":14,"dnc_nq":2,"appt":0,"uncalled":103,"conn_rate":0.025,"vm_rate":0.8083,"na_rate":0.1332,"bn_rate":0.0039,"dnc_rate":0.0006,"no_contact_rate":0.9415,"uncalled_rate":0.029,"pct_old":0.4936,"days_since_call":3,"avg_data_age_days":594,"avg_prop_score":0.11,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.7,"fatigue":84.9,"fresh_score":26.7,"market_score":64.9,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":213},{"zip":"07203","city":"Roselle","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":2236,"connected":57,"voicemail":1817,"no_answer":263,"bad_number":7,"dnc_nq":2,"appt":0,"uncalled":90,"conn_rate":0.0255,"vm_rate":0.8126,"na_rate":0.1176,"bn_rate":0.0031,"dnc_rate":0.0009,"no_contact_rate":0.9302,"uncalled_rate":0.0402,"pct_old":0.4983,"days_since_call":3,"avg_data_age_days":599,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.9,"fatigue":84.3,"fresh_score":28.8,"market_score":63.8,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":134},{"zip":"07017","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3089,"connected":70,"voicemail":2499,"no_answer":383,"bad_number":10,"dnc_nq":0,"appt":0,"uncalled":127,"conn_rate":0.0227,"vm_rate":0.8089,"na_rate":0.124,"bn_rate":0.0032,"dnc_rate":0.0,"no_contact_rate":0.9329,"uncalled_rate":0.0411,"pct_old":0.4937,"days_since_call":3,"avg_data_age_days":598,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.0,"fatigue":84.2,"fresh_score":25.8,"market_score":63.7,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":185},{"zip":"07104","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3784,"connected":95,"voicemail":3016,"no_answer":465,"bad_number":11,"dnc_nq":4,"appt":0,"uncalled":193,"conn_rate":0.0251,"vm_rate":0.797,"na_rate":0.1229,"bn_rate":0.0029,"dnc_rate":0.0011,"no_contact_rate":0.9199,"uncalled_rate":0.051,"pct_old":0.4862,"days_since_call":4,"avg_data_age_days":584,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":84.2,"fresh_score":24.9,"market_score":62.1,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":227},{"zip":"07205","city":"Hillside","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":3697,"connected":95,"voicemail":3019,"no_answer":427,"bad_number":9,"dnc_nq":5,"appt":0,"uncalled":142,"conn_rate":0.0257,"vm_rate":0.8166,"na_rate":0.1155,"bn_rate":0.0024,"dnc_rate":0.0014,"no_contact_rate":0.9321,"uncalled_rate":0.0384,"pct_old":0.4985,"days_since_call":3,"avg_data_age_days":601,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.0,"fatigue":84.4,"fresh_score":27.3,"market_score":61.8,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":221},{"zip":"07060","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2943,"connected":67,"voicemail":2386,"no_answer":364,"bad_number":6,"dnc_nq":3,"appt":0,"uncalled":117,"conn_rate":0.0228,"vm_rate":0.8108,"na_rate":0.1237,"bn_rate":0.002,"dnc_rate":0.001,"no_contact_rate":0.9345,"uncalled_rate":0.0398,"pct_old":0.49,"days_since_call":3,"avg_data_age_days":587,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.2,"fresh_score":25.0,"market_score":61.8,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":176},{"zip":"07063","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1224,"connected":25,"voicemail":999,"no_answer":143,"bad_number":4,"dnc_nq":0,"appt":0,"uncalled":53,"conn_rate":0.0204,"vm_rate":0.8161,"na_rate":0.1168,"bn_rate":0.0033,"dnc_rate":0.0,"no_contact_rate":0.9329,"uncalled_rate":0.0433,"pct_old":0.4869,"days_since_call":3,"avg_data_age_days":585,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.8,"fatigue":84.1,"fresh_score":23.8,"market_score":61.1,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":73},{"zip":"07503","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2329,"connected":70,"voicemail":1861,"no_answer":310,"bad_number":14,"dnc_nq":1,"appt":0,"uncalled":73,"conn_rate":0.0301,"vm_rate":0.7994,"na_rate":0.1331,"bn_rate":0.006,"dnc_rate":0.0004,"no_contact_rate":0.9325,"uncalled_rate":0.0313,"pct_old":0.5341,"days_since_call":3,"avg_data_age_days":646,"avg_prop_score":0.12,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":66.5,"fatigue":85.6,"fresh_score":32.6,"market_score":60.3,"tier":2,"cadence":"30\u201345 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":139},{"zip":"07036","city":"Linden","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":4791,"connected":142,"voicemail":3909,"no_answer":545,"bad_number":15,"dnc_nq":8,"appt":0,"uncalled":172,"conn_rate":0.0296,"vm_rate":0.816,"na_rate":0.1138,"bn_rate":0.0031,"dnc_rate":0.0017,"no_contact_rate":0.9298,"uncalled_rate":0.0359,"pct_old":0.4869,"days_since_call":3,"avg_data_age_days":578,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.2,"fatigue":84.6,"fresh_score":28.7,"market_score":59.4,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":287},{"zip":"07110","city":"Nutley","county":"Essex","cls":"C","priority":"2","desirable":"Desirable","region":"North","total":5950,"connected":190,"voicemail":4755,"no_answer":715,"bad_number":22,"dnc_nq":5,"appt":0,"uncalled":263,"conn_rate":0.0319,"vm_rate":0.799,"na_rate":0.1202,"bn_rate":0.0037,"dnc_rate":0.0008,"no_contact_rate":0.9192,"uncalled_rate":0.0442,"pct_old":0.4971,"days_since_call":3,"avg_data_age_days":592,"avg_prop_score":0.09,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":62.0,"fatigue":84.5,"fresh_score":30.9,"market_score":56.9,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":357},{"zip":"07106","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4718,"connected":137,"voicemail":3762,"no_answer":575,"bad_number":18,"dnc_nq":3,"appt":0,"uncalled":223,"conn_rate":0.029,"vm_rate":0.7974,"na_rate":0.1219,"bn_rate":0.0038,"dnc_rate":0.0006,"no_contact_rate":0.9193,"uncalled_rate":0.0473,"pct_old":0.4931,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.8,"fatigue":84.5,"fresh_score":27.6,"market_score":55.4,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":283},{"zip":"07201","city":"Elizabeth","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2339,"connected":65,"voicemail":1895,"no_answer":273,"bad_number":7,"dnc_nq":3,"appt":0,"uncalled":96,"conn_rate":0.0278,"vm_rate":0.8102,"na_rate":0.1167,"bn_rate":0.003,"dnc_rate":0.0013,"no_contact_rate":0.9269,"uncalled_rate":0.0411,"pct_old":0.4934,"days_since_call":3,"avg_data_age_days":594,"avg_prop_score":0.18,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":60.9,"fatigue":84.3,"fresh_score":23.2,"market_score":53.5,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":140},{"zip":"07093","city":"West New York","county":"Hudson","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":2777,"connected":74,"voicemail":2260,"no_answer":317,"bad_number":10,"dnc_nq":4,"appt":0,"uncalled":112,"conn_rate":0.0267,"vm_rate":0.8139,"na_rate":0.1141,"bn_rate":0.0036,"dnc_rate":0.0014,"no_contact_rate":0.928,"uncalled_rate":0.0403,"pct_old":0.4966,"days_since_call":3,"avg_data_age_days":600,"avg_prop_score":0.19,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":61.5,"fatigue":84.4,"fresh_score":21.8,"market_score":51.9,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":166},{"zip":"07112","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2978,"connected":77,"voicemail":2389,"no_answer":380,"bad_number":9,"dnc_nq":3,"appt":0,"uncalled":120,"conn_rate":0.0259,"vm_rate":0.8022,"na_rate":0.1276,"bn_rate":0.003,"dnc_rate":0.001,"no_contact_rate":0.9298,"uncalled_rate":0.0403,"pct_old":0.4907,"days_since_call":3,"avg_data_age_days":592,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.1,"fatigue":84.3,"fresh_score":20.0,"market_score":50.2,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":178},{"zip":"07018","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2041,"connected":49,"voicemail":1644,"no_answer":255,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":87,"conn_rate":0.024,"vm_rate":0.8055,"na_rate":0.1249,"bn_rate":0.0029,"dnc_rate":0.0,"no_contact_rate":0.9304,"uncalled_rate":0.0426,"pct_old":0.4918,"days_since_call":4,"avg_data_age_days":592,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.1,"fatigue":84.1,"fresh_score":18.7,"market_score":49.9,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":122},{"zip":"07103","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2415,"connected":59,"voicemail":1930,"no_answer":304,"bad_number":7,"dnc_nq":3,"appt":0,"uncalled":112,"conn_rate":0.0244,"vm_rate":0.7993,"na_rate":0.1259,"bn_rate":0.0029,"dnc_rate":0.0012,"no_contact_rate":0.9252,"uncalled_rate":0.0464,"pct_old":0.4914,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":84.1,"fresh_score":18.0,"market_score":49.3,"tier":2,"cadence":"30\u201345 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":144},{"zip":"07108","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1894,"connected":45,"voicemail":1519,"no_answer":239,"bad_number":6,"dnc_nq":2,"appt":0,"uncalled":83,"conn_rate":0.0238,"vm_rate":0.8021,"na_rate":0.1262,"bn_rate":0.0032,"dnc_rate":0.0011,"no_contact_rate":0.9283,"uncalled_rate":0.0438,"pct_old":0.4932,"days_since_call":3,"avg_data_age_days":595,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.5,"fatigue":84.2,"fresh_score":16.8,"market_score":47.3,"tier":3,"cadence":"60\u201390 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":47},{"zip":"07105","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2219,"connected":54,"voicemail":1779,"no_answer":278,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":102,"conn_rate":0.0243,"vm_rate":0.8018,"na_rate":0.1258,"bn_rate":0.0027,"dnc_rate":0.0,"no_contact_rate":0.9276,"uncalled_rate":0.046,"pct_old":0.4951,"days_since_call":3,"avg_data_age_days":596,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.3,"fatigue":84.1,"fresh_score":16.6,"market_score":46.7,"tier":3,"cadence":"60\u201390 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":55},{"zip":"07502","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3048,"connected":93,"voicemail":2426,"no_answer":399,"bad_number":10,"dnc_nq":3,"appt":0,"uncalled":117,"conn_rate":0.0305,"vm_rate":0.7959,"na_rate":0.1309,"bn_rate":0.0033,"dnc_rate":0.001,"no_contact_rate":0.9268,"uncalled_rate":0.0384,"pct_old":0.5169,"days_since_call":3,"avg_data_age_days":620,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":63.5,"fatigue":84.8,"fresh_score":24.9,"market_score":44.2,"tier":3,"cadence":"60\u201390 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":76},{"zip":"07501","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1679,"connected":40,"voicemail":1314,"no_answer":248,"bad_number":7,"dnc_nq":1,"appt":0,"uncalled":69,"conn_rate":0.0238,"vm_rate":0.7826,"na_rate":0.1477,"bn_rate":0.0042,"dnc_rate":0.0006,"no_contact_rate":0.9303,"uncalled_rate":0.0411,"pct_old":0.5103,"days_since_call":3,"avg_data_age_days":611,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.7,"fatigue":84.5,"fresh_score":18.5,"market_score":43.0,"tier":3,"cadence":"60\u201390 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":42},{"zip":"07050","city":"Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2056,"connected":49,"voicemail":1651,"no_answer":254,"bad_number":7,"dnc_nq":2,"appt":0,"uncalled":93,"conn_rate":0.0238,"vm_rate":0.8031,"na_rate":0.1235,"bn_rate":0.0034,"dnc_rate":0.001,"no_contact_rate":0.9266,"uncalled_rate":0.0452,"pct_old":0.5011,"days_since_call":3,"avg_data_age_days":605,"avg_prop_score":0.08,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":16.4,"market_score":41.8,"tier":3,"cadence":"60\u201390 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":51},{"zip":"07113","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":234,"connected":3,"voicemail":186,"no_answer":30,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":15,"conn_rate":0.0128,"vm_rate":0.7949,"na_rate":0.1282,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.9231,"uncalled_rate":0.0641,"pct_old":0.4872,"days_since_call":4,"avg_data_age_days":582,"avg_prop_score":0.04,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":58.5,"fatigue":83.6,"fresh_score":12.5,"market_score":37.5,"tier":3,"cadence":"60\u201390 days","rec":"Aged list \u2014 refresh or rest before re-dialing","wk_vol":5},{"zip":"07039","city":"Livingston","county":"Essex","cls":"A","priority":"","desirable":"Undesirable","region":"","total":3069,"connected":3,"voicemail":0,"no_answer":1,"bad_number":3,"dnc_nq":0,"appt":0,"uncalled":3062,"conn_rate":0.001,"vm_rate":0.0,"na_rate":0.0003,"bn_rate":0.001,"dnc_rate":0.0,"no_contact_rate":0.0003,"uncalled_rate":0.9974,"pct_old":0.0,"days_since_call":3,"avg_data_age_days":234,"avg_prop_score":1.33,"dom_plan":"60 DAYS B","dom_src_short":"Propstream","burn_score":34.1,"fatigue":60.6,"fresh_score":15.0,"market_score":36.0,"tier":3,"cadence":"60\u201390 days","rec":"Push untouched records harder","wk_vol":76},{"zip":"07079","city":"South Orange","county":"Essex","cls":"A","priority":"1","desirable":"Desirable","region":"","total":2,"connected":0,"voicemail":0,"no_answer":0,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":2,"conn_rate":0.0,"vm_rate":0.0,"na_rate":0.0,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.0,"uncalled_rate":1.0,"pct_old":0.0,"days_since_call":999,"avg_data_age_days":299,"avg_prop_score":0.0,"dom_plan":"60 DAYS B","dom_src_short":"Propstream","burn_score":10.0,"fatigue":40.0,"fresh_score":13.0,"market_score":27.5,"tier":3,"cadence":"60\u201390 days","rec":"Push untouched records harder","wk_vol":2},{"zip":"07102","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":12,"connected":2,"voicemail":7,"no_answer":2,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":1,"conn_rate":0.1667,"vm_rate":0.5833,"na_rate":0.1667,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.75,"uncalled_rate":0.0833,"pct_old":0.5,"days_since_call":3,"avg_data_age_days":530,"avg_prop_score":0.17,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":51.4,"fatigue":75.8,"fresh_score":76.5,"market_score":100.0,"tier":1,"cadence":"14\u201321 days","rec":"Standard cadence \u2014 maintain plan","wk_vol":50}],"src_stats":{"8020 Data - Propstream":{"total":91102,"connected":2724,"bn":89,"dnc":145,"conn_rate":0.0299,"bn_rate":0.001},"8020 Data":{"total":20721,"connected":595,"bn":61,"dnc":35,"conn_rate":0.0287,"bn_rate":0.0029},"8020 Data - Propstream - DataFlik":{"total":14213,"connected":394,"bn":24,"dnc":29,"conn_rate":0.0277,"bn_rate":0.0017},"8020 Data - Propstream - BatchLeads":{"total":25826,"connected":724,"bn":24,"dnc":58,"conn_rate":0.0280,"bn_rate":0.0009},"8020 Data - DataFlik":{"total":4103,"connected":128,"bn":8,"dnc":9,"conn_rate":0.0312,"bn_rate":0.0019},"8020 Data - Propstream - DataFlik - BatchLeads":{"total":3207,"connected":88,"bn":4,"dnc":9,"conn_rate":0.0274,"bn_rate":0.0012},"8020 Data - GC Data - Propstream":{"total":1295,"connected":35,"bn":3,"dnc":4,"conn_rate":0.0270,"bn_rate":0.0023},"8020 Data - GC Data - Propstream - BatchLeads":{"total":722,"connected":29,"bn":1,"dnc":2,"conn_rate":0.0402,"bn_rate":0.0014},"8020 Data - Lispendens - Propstream":{"total":548,"connected":8,"bn":1,"dnc":1,"conn_rate":0.0146,"bn_rate":0.0018},"8020 Data - BatchLeads":{"total":408,"connected":13,"bn":2,"dnc":1,"conn_rate":0.0319,"bn_rate":0.0049}},"plan_stats":{"90 DAYS":{"total":93663,"conn_rate":0.0318},"60 DAYS":{"total":46604,"conn_rate":0.0265},"60 DAYS B":{"total":7087,"conn_rate":0.0270},"90 DAYS C":{"total":6368,"conn_rate":0.0306},"30 DAYS":{"total":4474,"conn_rate":0.0188},"90 DAYS B":{"total":6311,"conn_rate":0.0287}},"county_stats":{"Essex":{"total":61345,"connected":1688,"bn":183,"appt":1,"conn_rate":0.0275,"bn_rate":0.003},"Union":{"total":39554,"connected":1127,"bn":100,"appt":2,"conn_rate":0.0285,"bn_rate":0.0025},"Hudson":{"total":34197,"connected":1101,"bn":72,"appt":0,"conn_rate":0.0322,"bn_rate":0.0021},"Passaic":{"total":26477,"connected":884,"bn":79,"appt":1,"conn_rate":0.0334,"bn_rate":0.003},"Somerset":{"total":2943,"connected":67,"bn":9,"appt":0,"conn_rate":0.0228,"bn_rate":0.0031}},"decay_buckets":[{"label":"0\u20133 months","min":0,"max":90,"total":14090,"connected":323,"conn_rate":0.0229},{"label":"3\u20136 months","min":90,"max":180,"total":611,"connected":18,"conn_rate":0.0295},{"label":"6\u201312 months","min":180,"max":365,"total":35518,"connected":1047,"conn_rate":0.0295},{"label":"12\u201324 months","min":365,"max":730,"total":28943,"connected":860,"conn_rate":0.0297},{"label":"24\u201336 months","min":730,"max":1095,"total":24051,"connected":717,"conn_rate":0.0298},{"label":"36+ months","min":1095,"max":9999,"total":61303,"connected":1902,"conn_rate":0.031}],"daily_vol":{"2026-03-31":2,"2026-04-07":3229,"2026-04-08":435,"2026-04-09":294,"2026-04-10":337,"2026-04-13":516,"2026-04-14":3669,"2026-04-15":3396,"2026-04-16":3954,"2026-04-17":5573,"2026-04-20":9301,"2026-04-21":12083,"2026-04-22":6361,"2026-04-23":7169,"2026-04-24":8142,"2026-04-27":15511,"2026-04-28":22480,"2026-04-29":9838,"2026-04-30":895,"2026-05-01":7282,"2026-05-02":3096,"2026-05-05":4789,"2026-05-06":3263,"2026-05-07":7423,"2026-05-08":4265},"totals":{"records":164516,"zips":51,"connected":4867,"conn_rate":0.0296,"appts":3,"uncalled":8389,"tier1":9,"tier2":33,"tier3":8,"tier4":1,"wk_vol":10221}};
+const D = {"zips":[{"zip":"07206","city":"Elizabethport","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1634,"connected":62,"voicemail":1303,"no_answer":178,"bad_number":5,"dnc_nq":8,"appt":0,"uncalled":78,"conn_rate":0.038,"vm_rate":0.7975,"na_rate":0.1089,"bn_rate":0.0031,"dnc_rate":0.0049,"no_contact_rate":0.9064,"uncalled_rate":0.0477,"pct_old":0.0,"days_since_call":3,"avg_data_age_days":499,"avg_prop_score":0.33,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":46.4,"fatigue":80.8,"fresh_score":66.5,"market_score":88.4,"tier":1,"cadence":"14-21 days","rec":"Standard cadence - maintain plan","wk_vol":163},{"zip":"07002","city":"Bayonne","county":"Hudson","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":7486,"connected":290,"voicemail":5978,"no_answer":870,"bad_number":14,"dnc_nq":22,"appt":1,"uncalled":312,"conn_rate":0.0387,"vm_rate":0.7985,"na_rate":0.1162,"bn_rate":0.0019,"dnc_rate":0.0029,"no_contact_rate":0.9147,"uncalled_rate":0.0417,"pct_old":0.5652,"days_since_call":3,"avg_data_age_days":685,"avg_prop_score":0.37,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":85.1,"fresh_score":49.1,"market_score":85.0,"tier":1,"cadence":"14-21 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":748},{"zip":"07204","city":"Roselle Park","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1875,"connected":109,"voicemail":1536,"no_answer":192,"bad_number":6,"dnc_nq":4,"appt":0,"uncalled":28,"conn_rate":0.0581,"vm_rate":0.8192,"na_rate":0.1024,"bn_rate":0.0032,"dnc_rate":0.0021,"no_contact_rate":0.9216,"uncalled_rate":0.0149,"pct_old":0.7643,"days_since_call":3,"avg_data_age_days":878,"avg_prop_score":0.29,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":71.3,"fatigue":87.5,"fresh_score":52.9,"market_score":82.2,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":187},{"zip":"07524","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1138,"connected":40,"voicemail":885,"no_answer":153,"bad_number":4,"dnc_nq":1,"appt":0,"uncalled":55,"conn_rate":0.0351,"vm_rate":0.7776,"na_rate":0.1344,"bn_rate":0.0035,"dnc_rate":0.0009,"no_contact_rate":0.912,"uncalled_rate":0.0483,"pct_old":0.5237,"days_since_call":3,"avg_data_age_days":625,"avg_prop_score":0.14,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":51.0,"market_score":80.8,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":113},{"zip":"07522","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1896,"connected":66,"voicemail":1488,"no_answer":246,"bad_number":9,"dnc_nq":1,"appt":0,"uncalled":86,"conn_rate":0.0348,"vm_rate":0.7848,"na_rate":0.1297,"bn_rate":0.0047,"dnc_rate":0.0005,"no_contact_rate":0.9145,"uncalled_rate":0.0454,"pct_old":0.5774,"days_since_call":3,"avg_data_age_days":699,"avg_prop_score":0.13,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.4,"fatigue":84.7,"fresh_score":47.0,"market_score":80.3,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":113},{"zip":"07504","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1396,"connected":49,"voicemail":1077,"no_answer":190,"bad_number":5,"dnc_nq":2,"appt":0,"uncalled":73,"conn_rate":0.0351,"vm_rate":0.7715,"na_rate":0.1361,"bn_rate":0.0036,"dnc_rate":0.0014,"no_contact_rate":0.9076,"uncalled_rate":0.0523,"pct_old":0.5364,"days_since_call":3,"avg_data_age_days":633,"avg_prop_score":0.13,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":50.5,"market_score":80.0,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":139},{"zip":"07514","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1936,"connected":67,"voicemail":1537,"no_answer":258,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":68,"conn_rate":0.0346,"vm_rate":0.7938,"na_rate":0.1333,"bn_rate":0.0031,"dnc_rate":0.0,"no_contact_rate":0.9271,"uncalled_rate":0.0351,"pct_old":0.5498,"days_since_call":3,"avg_data_age_days":652,"avg_prop_score":0.12,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.5,"fatigue":84.8,"fresh_score":48.6,"market_score":79.5,"tier":2,"cadence":"30-45 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":116},{"zip":"07012","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":2167,"connected":86,"voicemail":1773,"no_answer":255,"bad_number":8,"dnc_nq":3,"appt":0,"uncalled":42,"conn_rate":0.0397,"vm_rate":0.8183,"na_rate":0.1177,"bn_rate":0.0037,"dnc_rate":0.0014,"no_contact_rate":0.936,"uncalled_rate":0.0194,"pct_old":0.7424,"days_since_call":3,"avg_data_age_days":862,"avg_prop_score":0.35,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.3,"fatigue":87.2,"fresh_score":47.2,"market_score":79.3,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":216},{"zip":"07062","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2241,"connected":71,"voicemail":1802,"no_answer":276,"bad_number":5,"dnc_nq":3,"appt":0,"uncalled":84,"conn_rate":0.0317,"vm_rate":0.8041,"na_rate":0.1232,"bn_rate":0.0022,"dnc_rate":0.0013,"no_contact_rate":0.9273,"uncalled_rate":0.0375,"pct_old":0.7298,"days_since_call":3,"avg_data_age_days":851,"avg_prop_score":0.27,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.4,"fatigue":86.8,"fresh_score":42.8,"market_score":78.1,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":134},{"zip":"07107","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2266,"connected":73,"voicemail":1810,"no_answer":281,"bad_number":7,"dnc_nq":1,"appt":0,"uncalled":94,"conn_rate":0.0322,"vm_rate":0.7988,"na_rate":0.1241,"bn_rate":0.0031,"dnc_rate":0.0004,"no_contact_rate":0.9229,"uncalled_rate":0.0415,"pct_old":0.4797,"days_since_call":3,"avg_data_age_days":581,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.3,"fatigue":84.0,"fresh_score":47.0,"market_score":78.0,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":135},{"zip":"07304","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4069,"connected":135,"voicemail":3210,"no_answer":513,"bad_number":12,"dnc_nq":3,"appt":0,"uncalled":196,"conn_rate":0.0332,"vm_rate":0.789,"na_rate":0.1261,"bn_rate":0.003,"dnc_rate":0.0007,"no_contact_rate":0.9151,"uncalled_rate":0.0482,"pct_old":0.4912,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.2,"fatigue":84.6,"fresh_score":42.8,"market_score":77.5,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":244},{"zip":"07032","city":"Kearny","county":"Hudson","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":5343,"connected":165,"voicemail":4260,"no_answer":630,"bad_number":15,"dnc_nq":8,"appt":0,"uncalled":265,"conn_rate":0.0309,"vm_rate":0.7974,"na_rate":0.1179,"bn_rate":0.0028,"dnc_rate":0.0015,"no_contact_rate":0.9153,"uncalled_rate":0.0496,"pct_old":0.4912,"days_since_call":3,"avg_data_age_days":583,"avg_prop_score":0.28,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.1,"fatigue":84.5,"fresh_score":43.4,"market_score":77.5,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":320},{"zip":"07013","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":3888,"connected":143,"voicemail":3138,"no_answer":453,"bad_number":12,"dnc_nq":5,"appt":0,"uncalled":137,"conn_rate":0.0368,"vm_rate":0.8073,"na_rate":0.1165,"bn_rate":0.0031,"dnc_rate":0.0013,"no_contact_rate":0.9238,"uncalled_rate":0.0352,"pct_old":0.7409,"days_since_call":3,"avg_data_age_days":875,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":70.3,"fatigue":86.8,"fresh_score":44.3,"market_score":77.3,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":388},{"zip":"07011","city":"Clifton","county":"Passaic","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":3466,"connected":127,"voicemail":2799,"no_answer":398,"bad_number":10,"dnc_nq":3,"appt":0,"uncalled":129,"conn_rate":0.0366,"vm_rate":0.8076,"na_rate":0.1148,"bn_rate":0.0029,"dnc_rate":0.0009,"no_contact_rate":0.9224,"uncalled_rate":0.0372,"pct_old":0.7388,"days_since_call":3,"avg_data_age_days":869,"avg_prop_score":0.23,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":71.4,"fatigue":87.2,"fresh_score":41.9,"market_score":77.3,"tier":1,"cadence":"14-21 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":346},{"zip":"07307","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4189,"connected":135,"voicemail":3357,"no_answer":509,"bad_number":10,"dnc_nq":1,"appt":0,"uncalled":177,"conn_rate":0.0322,"vm_rate":0.8015,"na_rate":0.1215,"bn_rate":0.0024,"dnc_rate":0.0002,"no_contact_rate":0.923,"uncalled_rate":0.0423,"pct_old":0.4868,"days_since_call":3,"avg_data_age_days":586,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":41.7,"market_score":77.2,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":251},{"zip":"07083","city":"Union","county":"Union","cls":"B","priority":"3","desirable":"Desirable","region":"","total":6878,"connected":224,"voicemail":5571,"no_answer":741,"bad_number":16,"dnc_nq":7,"appt":1,"uncalled":319,"conn_rate":0.0326,"vm_rate":0.8099,"na_rate":0.1077,"bn_rate":0.0023,"dnc_rate":0.001,"no_contact_rate":0.9176,"uncalled_rate":0.0464,"pct_old":0.4885,"days_since_call":3,"avg_data_age_days":587,"avg_prop_score":0.24,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.2,"fresh_score":37.7,"market_score":76.0,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":412},{"zip":"07109","city":"Belleville","county":"Essex","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":6695,"connected":200,"voicemail":5362,"no_answer":810,"bad_number":26,"dnc_nq":5,"appt":0,"uncalled":292,"conn_rate":0.0299,"vm_rate":0.8009,"na_rate":0.121,"bn_rate":0.0039,"dnc_rate":0.0007,"no_contact_rate":0.9219,"uncalled_rate":0.0436,"pct_old":0.5029,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":64.3,"fatigue":85.1,"fresh_score":39.7,"market_score":74.3,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":401},{"zip":"07306","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3839,"connected":117,"voicemail":3082,"no_answer":477,"bad_number":11,"dnc_nq":1,"appt":0,"uncalled":151,"conn_rate":0.0305,"vm_rate":0.8028,"na_rate":0.1243,"bn_rate":0.0029,"dnc_rate":0.0003,"no_contact_rate":0.9271,"uncalled_rate":0.0393,"pct_old":0.4937,"days_since_call":3,"avg_data_age_days":596,"avg_prop_score":0.11,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.6,"fatigue":84.4,"fresh_score":38.4,"market_score":73.8,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":230},{"zip":"07055","city":"Passaic","county":"Passaic","cls":"B","priority":"1","desirable":"Desirable","region":"North","total":2592,"connected":79,"voicemail":2103,"no_answer":313,"bad_number":10,"dnc_nq":2,"appt":0,"uncalled":85,"conn_rate":0.0305,"vm_rate":0.8113,"na_rate":0.1208,"bn_rate":0.0039,"dnc_rate":0.0008,"no_contact_rate":0.9321,"uncalled_rate":0.0328,"pct_old":0.5002,"days_since_call":3,"avg_data_age_days":604,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":65.1,"fatigue":85.6,"fresh_score":38.4,"market_score":72.9,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":155},{"zip":"07305","city":"Jersey City","county":"Hudson","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":7590,"connected":225,"voicemail":6076,"no_answer":980,"bad_number":22,"dnc_nq":5,"appt":0,"uncalled":282,"conn_rate":0.0297,"vm_rate":0.8006,"na_rate":0.1291,"bn_rate":0.0029,"dnc_rate":0.0007,"no_contact_rate":0.9297,"uncalled_rate":0.0372,"pct_old":0.4816,"days_since_call":3,"avg_data_age_days":578,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.4,"fatigue":84.8,"fresh_score":35.2,"market_score":72.0,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":455},{"zip":"07065","city":"Rahway","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":4699,"connected":96,"voicemail":3862,"no_answer":565,"bad_number":10,"dnc_nq":7,"appt":0,"uncalled":159,"conn_rate":0.0204,"vm_rate":0.8219,"na_rate":0.1202,"bn_rate":0.0021,"dnc_rate":0.0015,"no_contact_rate":0.9421,"uncalled_rate":0.0338,"pct_old":0.4891,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.28,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.4,"fresh_score":32.4,"market_score":71.6,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":281},{"zip":"07208","city":"Elizabeth","county":"Union","cls":"C","priority":"1","desirable":"Desirable","region":"","total":3999,"connected":98,"voicemail":3222,"no_answer":545,"bad_number":11,"dnc_nq":1,"appt":0,"uncalled":122,"conn_rate":0.0245,"vm_rate":0.8057,"na_rate":0.1363,"bn_rate":0.0028,"dnc_rate":0.0003,"no_contact_rate":0.942,"uncalled_rate":0.0305,"pct_old":0.4885,"days_since_call":3,"avg_data_age_days":588,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.4,"fatigue":84.4,"fresh_score":28.6,"market_score":68.7,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":239},{"zip":"07111","city":"Irvington","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":5000,"connected":140,"voicemail":4003,"no_answer":636,"bad_number":17,"dnc_nq":2,"appt":0,"uncalled":202,"conn_rate":0.028,"vm_rate":0.8006,"na_rate":0.1272,"bn_rate":0.0034,"dnc_rate":0.0004,"no_contact_rate":0.9278,"uncalled_rate":0.0404,"pct_old":0.4907,"days_since_call":3,"avg_data_age_days":593,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.9,"fatigue":84.6,"fresh_score":27.9,"market_score":67.0,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":300},{"zip":"07052","city":"West Orange","county":"Essex","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":8032,"connected":240,"voicemail":6519,"no_answer":943,"bad_number":22,"dnc_nq":11,"appt":0,"uncalled":297,"conn_rate":0.0299,"vm_rate":0.8115,"na_rate":0.1174,"bn_rate":0.0027,"dnc_rate":0.0014,"no_contact_rate":0.9289,"uncalled_rate":0.037,"pct_old":0.4843,"days_since_call":3,"avg_data_age_days":581,"avg_prop_score":0.26,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.1,"fatigue":84.6,"fresh_score":32.6,"market_score":67.0,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":481},{"zip":"07003","city":"Bloomfield","county":"Essex","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":8526,"connected":248,"voicemail":6915,"no_answer":1011,"bad_number":24,"dnc_nq":14,"appt":1,"uncalled":314,"conn_rate":0.0291,"vm_rate":0.8112,"na_rate":0.1186,"bn_rate":0.0028,"dnc_rate":0.0016,"no_contact_rate":0.9298,"uncalled_rate":0.0368,"pct_old":0.4861,"days_since_call":3,"avg_data_age_days":582,"avg_prop_score":0.25,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.7,"fresh_score":30.6,"market_score":65.1,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":511},{"zip":"07202","city":"Elizabeth","county":"Union","cls":"C","priority":"1","desirable":"Desirable","region":"","total":3552,"connected":89,"voicemail":2871,"no_answer":473,"bad_number":14,"dnc_nq":2,"appt":0,"uncalled":103,"conn_rate":0.025,"vm_rate":0.8083,"na_rate":0.1332,"bn_rate":0.0039,"dnc_rate":0.0006,"no_contact_rate":0.9415,"uncalled_rate":0.029,"pct_old":0.4936,"days_since_call":3,"avg_data_age_days":594,"avg_prop_score":0.11,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.7,"fatigue":84.9,"fresh_score":26.7,"market_score":64.9,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":213},{"zip":"07203","city":"Roselle","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":2236,"connected":57,"voicemail":1817,"no_answer":263,"bad_number":7,"dnc_nq":2,"appt":0,"uncalled":90,"conn_rate":0.0255,"vm_rate":0.8126,"na_rate":0.1176,"bn_rate":0.0031,"dnc_rate":0.0009,"no_contact_rate":0.9302,"uncalled_rate":0.0402,"pct_old":0.4983,"days_since_call":3,"avg_data_age_days":599,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.9,"fatigue":84.3,"fresh_score":28.8,"market_score":63.8,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":134},{"zip":"07017","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3089,"connected":70,"voicemail":2499,"no_answer":383,"bad_number":10,"dnc_nq":0,"appt":0,"uncalled":127,"conn_rate":0.0227,"vm_rate":0.8089,"na_rate":0.124,"bn_rate":0.0032,"dnc_rate":0.0,"no_contact_rate":0.9329,"uncalled_rate":0.0411,"pct_old":0.4937,"days_since_call":3,"avg_data_age_days":598,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.0,"fatigue":84.2,"fresh_score":25.8,"market_score":63.7,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":185},{"zip":"07104","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3784,"connected":95,"voicemail":3016,"no_answer":465,"bad_number":11,"dnc_nq":4,"appt":0,"uncalled":193,"conn_rate":0.0251,"vm_rate":0.797,"na_rate":0.1229,"bn_rate":0.0029,"dnc_rate":0.0011,"no_contact_rate":0.9199,"uncalled_rate":0.051,"pct_old":0.4862,"days_since_call":4,"avg_data_age_days":584,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":84.2,"fresh_score":24.9,"market_score":62.1,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":227},{"zip":"07205","city":"Hillside","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":3697,"connected":95,"voicemail":3019,"no_answer":427,"bad_number":9,"dnc_nq":5,"appt":0,"uncalled":142,"conn_rate":0.0257,"vm_rate":0.8166,"na_rate":0.1155,"bn_rate":0.0024,"dnc_rate":0.0014,"no_contact_rate":0.9321,"uncalled_rate":0.0384,"pct_old":0.4985,"days_since_call":3,"avg_data_age_days":601,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.0,"fatigue":84.4,"fresh_score":27.3,"market_score":61.8,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":221},{"zip":"07060","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2943,"connected":67,"voicemail":2386,"no_answer":364,"bad_number":6,"dnc_nq":3,"appt":0,"uncalled":117,"conn_rate":0.0228,"vm_rate":0.8108,"na_rate":0.1237,"bn_rate":0.002,"dnc_rate":0.001,"no_contact_rate":0.9345,"uncalled_rate":0.0398,"pct_old":0.49,"days_since_call":3,"avg_data_age_days":587,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.9,"fatigue":84.2,"fresh_score":25.0,"market_score":61.8,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":176},{"zip":"07063","city":"Plainfield","county":"Somerset","cls":"B","priority":"1","desirable":"Desirable","region":"","total":1224,"connected":25,"voicemail":999,"no_answer":143,"bad_number":4,"dnc_nq":0,"appt":0,"uncalled":53,"conn_rate":0.0204,"vm_rate":0.8161,"na_rate":0.1168,"bn_rate":0.0033,"dnc_rate":0.0,"no_contact_rate":0.9329,"uncalled_rate":0.0433,"pct_old":0.4869,"days_since_call":3,"avg_data_age_days":585,"avg_prop_score":0.19,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":59.8,"fatigue":84.1,"fresh_score":23.8,"market_score":61.1,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":73},{"zip":"07503","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2329,"connected":70,"voicemail":1861,"no_answer":310,"bad_number":14,"dnc_nq":1,"appt":0,"uncalled":73,"conn_rate":0.0301,"vm_rate":0.7994,"na_rate":0.1331,"bn_rate":0.006,"dnc_rate":0.0004,"no_contact_rate":0.9325,"uncalled_rate":0.0313,"pct_old":0.5341,"days_since_call":3,"avg_data_age_days":646,"avg_prop_score":0.12,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":66.5,"fatigue":85.6,"fresh_score":32.6,"market_score":60.3,"tier":2,"cadence":"30-45 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":139},{"zip":"07036","city":"Linden","county":"Union","cls":"B","priority":"2","desirable":"Desirable","region":"","total":4791,"connected":142,"voicemail":3909,"no_answer":545,"bad_number":15,"dnc_nq":8,"appt":0,"uncalled":172,"conn_rate":0.0296,"vm_rate":0.816,"na_rate":0.1138,"bn_rate":0.0031,"dnc_rate":0.0017,"no_contact_rate":0.9298,"uncalled_rate":0.0359,"pct_old":0.4869,"days_since_call":3,"avg_data_age_days":578,"avg_prop_score":0.2,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.2,"fatigue":84.6,"fresh_score":28.7,"market_score":59.4,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":287},{"zip":"07110","city":"Nutley","county":"Essex","cls":"C","priority":"2","desirable":"Desirable","region":"North","total":5950,"connected":190,"voicemail":4755,"no_answer":715,"bad_number":22,"dnc_nq":5,"appt":0,"uncalled":263,"conn_rate":0.0319,"vm_rate":0.799,"na_rate":0.1202,"bn_rate":0.0037,"dnc_rate":0.0008,"no_contact_rate":0.9192,"uncalled_rate":0.0442,"pct_old":0.4971,"days_since_call":3,"avg_data_age_days":592,"avg_prop_score":0.09,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":62.0,"fatigue":84.5,"fresh_score":30.9,"market_score":56.9,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":357},{"zip":"07106","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":4718,"connected":137,"voicemail":3762,"no_answer":575,"bad_number":18,"dnc_nq":3,"appt":0,"uncalled":223,"conn_rate":0.029,"vm_rate":0.7974,"na_rate":0.1219,"bn_rate":0.0038,"dnc_rate":0.0006,"no_contact_rate":0.9193,"uncalled_rate":0.0473,"pct_old":0.4931,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.8,"fatigue":84.5,"fresh_score":27.6,"market_score":55.4,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":283},{"zip":"07201","city":"Elizabeth","county":"Union","cls":"B","priority":"1","desirable":"Desirable","region":"","total":2339,"connected":65,"voicemail":1895,"no_answer":273,"bad_number":7,"dnc_nq":3,"appt":0,"uncalled":96,"conn_rate":0.0278,"vm_rate":0.8102,"na_rate":0.1167,"bn_rate":0.003,"dnc_rate":0.0013,"no_contact_rate":0.9269,"uncalled_rate":0.0411,"pct_old":0.4934,"days_since_call":3,"avg_data_age_days":594,"avg_prop_score":0.18,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":60.9,"fatigue":84.3,"fresh_score":23.2,"market_score":53.5,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":140},{"zip":"07093","city":"West New York","county":"Hudson","cls":"B","priority":"2","desirable":"Desirable","region":"North","total":2777,"connected":74,"voicemail":2260,"no_answer":317,"bad_number":10,"dnc_nq":4,"appt":0,"uncalled":112,"conn_rate":0.0267,"vm_rate":0.8139,"na_rate":0.1141,"bn_rate":0.0036,"dnc_rate":0.0014,"no_contact_rate":0.928,"uncalled_rate":0.0403,"pct_old":0.4966,"days_since_call":3,"avg_data_age_days":600,"avg_prop_score":0.19,"dom_plan":"60 DAYS","dom_src_short":"Propstream","burn_score":61.5,"fatigue":84.4,"fresh_score":21.8,"market_score":51.9,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":166},{"zip":"07112","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2978,"connected":77,"voicemail":2389,"no_answer":380,"bad_number":9,"dnc_nq":3,"appt":0,"uncalled":120,"conn_rate":0.0259,"vm_rate":0.8022,"na_rate":0.1276,"bn_rate":0.003,"dnc_rate":0.001,"no_contact_rate":0.9298,"uncalled_rate":0.0403,"pct_old":0.4907,"days_since_call":3,"avg_data_age_days":592,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.1,"fatigue":84.3,"fresh_score":20.0,"market_score":50.2,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":178},{"zip":"07018","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2041,"connected":49,"voicemail":1644,"no_answer":255,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":87,"conn_rate":0.024,"vm_rate":0.8055,"na_rate":0.1249,"bn_rate":0.0029,"dnc_rate":0.0,"no_contact_rate":0.9304,"uncalled_rate":0.0426,"pct_old":0.4918,"days_since_call":4,"avg_data_age_days":592,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.1,"fatigue":84.1,"fresh_score":18.7,"market_score":49.9,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":122},{"zip":"07103","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2415,"connected":59,"voicemail":1930,"no_answer":304,"bad_number":7,"dnc_nq":3,"appt":0,"uncalled":112,"conn_rate":0.0244,"vm_rate":0.7993,"na_rate":0.1259,"bn_rate":0.0029,"dnc_rate":0.0012,"no_contact_rate":0.9252,"uncalled_rate":0.0464,"pct_old":0.4914,"days_since_call":3,"avg_data_age_days":591,"avg_prop_score":0.1,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.2,"fatigue":84.1,"fresh_score":18.0,"market_score":49.3,"tier":2,"cadence":"30-45 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":144},{"zip":"07108","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1894,"connected":45,"voicemail":1519,"no_answer":239,"bad_number":6,"dnc_nq":2,"appt":0,"uncalled":83,"conn_rate":0.0238,"vm_rate":0.8021,"na_rate":0.1262,"bn_rate":0.0032,"dnc_rate":0.0011,"no_contact_rate":0.9283,"uncalled_rate":0.0438,"pct_old":0.4932,"days_since_call":3,"avg_data_age_days":595,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.5,"fatigue":84.2,"fresh_score":16.8,"market_score":47.3,"tier":3,"cadence":"60-90 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":47},{"zip":"07105","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2219,"connected":54,"voicemail":1779,"no_answer":278,"bad_number":6,"dnc_nq":0,"appt":0,"uncalled":102,"conn_rate":0.0243,"vm_rate":0.8018,"na_rate":0.1258,"bn_rate":0.0027,"dnc_rate":0.0,"no_contact_rate":0.9276,"uncalled_rate":0.046,"pct_old":0.4951,"days_since_call":3,"avg_data_age_days":596,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":60.3,"fatigue":84.1,"fresh_score":16.6,"market_score":46.7,"tier":3,"cadence":"60-90 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":55},{"zip":"07502","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":3048,"connected":93,"voicemail":2426,"no_answer":399,"bad_number":10,"dnc_nq":3,"appt":0,"uncalled":117,"conn_rate":0.0305,"vm_rate":0.7959,"na_rate":0.1309,"bn_rate":0.0033,"dnc_rate":0.001,"no_contact_rate":0.9268,"uncalled_rate":0.0384,"pct_old":0.5169,"days_since_call":3,"avg_data_age_days":620,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":63.5,"fatigue":84.8,"fresh_score":24.9,"market_score":44.2,"tier":3,"cadence":"60-90 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":76},{"zip":"07501","city":"Paterson","county":"Passaic","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":1679,"connected":40,"voicemail":1314,"no_answer":248,"bad_number":7,"dnc_nq":1,"appt":0,"uncalled":69,"conn_rate":0.0238,"vm_rate":0.7826,"na_rate":0.1477,"bn_rate":0.0042,"dnc_rate":0.0006,"no_contact_rate":0.9303,"uncalled_rate":0.0411,"pct_old":0.5103,"days_since_call":3,"avg_data_age_days":611,"avg_prop_score":0.09,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":62.7,"fatigue":84.5,"fresh_score":18.5,"market_score":43.0,"tier":3,"cadence":"60-90 days","rec":"Skip-trace + data refresh before next cycle","wk_vol":42},{"zip":"07050","city":"Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":2056,"connected":49,"voicemail":1651,"no_answer":254,"bad_number":7,"dnc_nq":2,"appt":0,"uncalled":93,"conn_rate":0.0238,"vm_rate":0.8031,"na_rate":0.1235,"bn_rate":0.0034,"dnc_rate":0.001,"no_contact_rate":0.9266,"uncalled_rate":0.0452,"pct_old":0.5011,"days_since_call":3,"avg_data_age_days":605,"avg_prop_score":0.08,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":61.3,"fatigue":84.3,"fresh_score":16.4,"market_score":41.8,"tier":3,"cadence":"60-90 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":51},{"zip":"07113","city":"Newark","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":234,"connected":3,"voicemail":186,"no_answer":30,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":15,"conn_rate":0.0128,"vm_rate":0.7949,"na_rate":0.1282,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.9231,"uncalled_rate":0.0641,"pct_old":0.4872,"days_since_call":4,"avg_data_age_days":582,"avg_prop_score":0.04,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":58.5,"fatigue":83.6,"fresh_score":12.5,"market_score":37.5,"tier":3,"cadence":"60-90 days","rec":"Aged list - refresh or rest before re-dialing","wk_vol":5},{"zip":"07039","city":"Livingston","county":"Essex","cls":"A","priority":"","desirable":"Undesirable","region":"","total":3069,"connected":3,"voicemail":0,"no_answer":1,"bad_number":3,"dnc_nq":0,"appt":0,"uncalled":3062,"conn_rate":0.001,"vm_rate":0.0,"na_rate":0.0003,"bn_rate":0.001,"dnc_rate":0.0,"no_contact_rate":0.0003,"uncalled_rate":0.9974,"pct_old":0.0,"days_since_call":3,"avg_data_age_days":234,"avg_prop_score":1.33,"dom_plan":"60 DAYS B","dom_src_short":"Propstream","burn_score":34.1,"fatigue":60.6,"fresh_score":15.0,"market_score":36.0,"tier":3,"cadence":"60-90 days","rec":"Push untouched records harder","wk_vol":76},{"zip":"07079","city":"South Orange","county":"Essex","cls":"A","priority":"1","desirable":"Desirable","region":"","total":2,"connected":0,"voicemail":0,"no_answer":0,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":2,"conn_rate":0.0,"vm_rate":0.0,"na_rate":0.0,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.0,"uncalled_rate":1.0,"pct_old":0.0,"days_since_call":999,"avg_data_age_days":299,"avg_prop_score":0.0,"dom_plan":"60 DAYS B","dom_src_short":"Propstream","burn_score":10.0,"fatigue":40.0,"fresh_score":13.0,"market_score":27.5,"tier":3,"cadence":"60-90 days","rec":"Push untouched records harder","wk_vol":2},{"zip":"07102","city":"East Orange","county":"Essex","cls":"C","priority":"1","desirable":"Desirable","region":"North","total":12,"connected":2,"voicemail":7,"no_answer":2,"bad_number":0,"dnc_nq":0,"appt":0,"uncalled":1,"conn_rate":0.1667,"vm_rate":0.5833,"na_rate":0.1667,"bn_rate":0.0,"dnc_rate":0.0,"no_contact_rate":0.75,"uncalled_rate":0.0833,"pct_old":0.5,"days_since_call":3,"avg_data_age_days":530,"avg_prop_score":0.17,"dom_plan":"90 DAYS","dom_src_short":"Propstream","burn_score":51.4,"fatigue":75.8,"fresh_score":76.5,"market_score":100.0,"tier":1,"cadence":"14-21 days","rec":"Standard cadence - maintain plan","wk_vol":50}],"src_stats":{"8020 Data - Propstream":{"total":91102,"connected":2724,"bn":89,"dnc":145,"conn_rate":0.0299,"bn_rate":0.001},"8020 Data":{"total":20721,"connected":595,"bn":61,"dnc":35,"conn_rate":0.0287,"bn_rate":0.0029},"8020 Data - Propstream - DataFlik":{"total":14213,"connected":394,"bn":24,"dnc":29,"conn_rate":0.0277,"bn_rate":0.0017},"8020 Data - Propstream - BatchLeads":{"total":25826,"connected":724,"bn":24,"dnc":58,"conn_rate":0.0280,"bn_rate":0.0009},"8020 Data - DataFlik":{"total":4103,"connected":128,"bn":8,"dnc":9,"conn_rate":0.0312,"bn_rate":0.0019},"8020 Data - Propstream - DataFlik - BatchLeads":{"total":3207,"connected":88,"bn":4,"dnc":9,"conn_rate":0.0274,"bn_rate":0.0012},"8020 Data - GC Data - Propstream":{"total":1295,"connected":35,"bn":3,"dnc":4,"conn_rate":0.0270,"bn_rate":0.0023},"8020 Data - GC Data - Propstream - BatchLeads":{"total":722,"connected":29,"bn":1,"dnc":2,"conn_rate":0.0402,"bn_rate":0.0014},"8020 Data - Lispendens - Propstream":{"total":548,"connected":8,"bn":1,"dnc":1,"conn_rate":0.0146,"bn_rate":0.0018},"8020 Data - BatchLeads":{"total":408,"connected":13,"bn":2,"dnc":1,"conn_rate":0.0319,"bn_rate":0.0049}},"plan_stats":{"90 DAYS":{"total":93663,"conn_rate":0.0318},"60 DAYS":{"total":46604,"conn_rate":0.0265},"60 DAYS B":{"total":7087,"conn_rate":0.0270},"90 DAYS C":{"total":6368,"conn_rate":0.0306},"30 DAYS":{"total":4474,"conn_rate":0.0188},"90 DAYS B":{"total":6311,"conn_rate":0.0287}},"county_stats":{"Essex":{"total":61345,"connected":1688,"bn":183,"appt":1,"conn_rate":0.0275,"bn_rate":0.003},"Union":{"total":39554,"connected":1127,"bn":100,"appt":2,"conn_rate":0.0285,"bn_rate":0.0025},"Hudson":{"total":34197,"connected":1101,"bn":72,"appt":0,"conn_rate":0.0322,"bn_rate":0.0021},"Passaic":{"total":26477,"connected":884,"bn":79,"appt":1,"conn_rate":0.0334,"bn_rate":0.003},"Somerset":{"total":2943,"connected":67,"bn":9,"appt":0,"conn_rate":0.0228,"bn_rate":0.0031}},"decay_buckets":[{"label":"0-3 mo","min":0,"max":90,"total":14090,"connected":323,"conn_rate":0.0229},{"label":"3-6 mo","min":90,"max":180,"total":611,"connected":18,"conn_rate":0.0295},{"label":"6-12 mo","min":180,"max":365,"total":35518,"connected":1047,"conn_rate":0.0295},{"label":"12-24 mo","min":365,"max":730,"total":28943,"connected":860,"conn_rate":0.0297},{"label":"24-36 mo","min":730,"max":1095,"total":24051,"connected":717,"conn_rate":0.0298},{"label":"36+ mo","min":1095,"max":9999,"total":61303,"connected":1902,"conn_rate":0.031}],"daily_vol":{"03-31":2,"04-07":3229,"04-08":435,"04-09":294,"04-10":337,"04-13":516,"04-14":3669,"04-15":3396,"04-16":3954,"04-17":5573,"04-20":9301,"04-21":12083,"04-22":6361,"04-23":7169,"04-24":8142,"04-27":15511,"04-28":22480,"04-29":9838,"04-30":895,"05-01":7282,"05-02":3096,"05-05":4789,"05-06":3263,"05-07":7423,"05-08":4265},"totals":{"records":164516,"zips":51,"connected":4867,"conn_rate":0.0296,"appts":3,"uncalled":8389,"tier1":9,"tier2":33,"tier3":8,"tier4":1,"wk_vol":10221}};
 
-let sortCol = 'market_score', sortDir = -1;
-let charts = {};
+Chart.defaults.color = '#4a6278';
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 11;
+const CG = 'rgba(0,0,0,0.06)';
+const TT = { backgroundColor:'#0d2137', titleColor:'#fff', bodyColor:'rgba(255,255,255,0.7)', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, padding:10, cornerRadius:8 };
+const chartOpts = (extra={}) => ({
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}, tooltip:TT},
+  scales:{
+    y:{beginAtZero:true,grid:{color:CG},ticks:{color:'#4a6278'},border:{display:false}},
+    x:{grid:{display:false},ticks:{color:'#4a6278',maxRotation:45,autoSkip:true,maxTicksLimit:14},border:{display:false}}
+  }, ...extra
+});
+
+let sortCol='market_score', sortDir=-1, charts={};
 function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
 
 function show(id){
@@ -94,118 +247,105 @@ function show(id){
   document.getElementById(id).classList.add('active');
   const order=['dash','zip','burn','cadence','decay','county'];
   document.querySelectorAll('.nb')[order.indexOf(id)].classList.add('active');
-  if(id==='dash') renderDash();
-  if(id==='zip') renderZip();
-  if(id==='burn') renderBurn();
-  if(id==='cadence') renderCadence();
-  if(id==='decay') renderDecay();
-  if(id==='county') renderCounty();
+  ({dash:renderDash,zip:renderZip,burn:renderBurn,cadence:renderCadence,decay:renderDecay,county:renderCounty})[id]();
 }
 
-const pct = v => (v*100).toFixed(1)+'%';
-const sc = s => s>=65?'#1D9E75':s>=50?'#378ADD':s>=35?'#EF9F27':'#E24B4A';
-const burnColor = b => b>=65?'#E24B4A':b>=50?'#EF9F27':b>=35?'#378ADD':'#1D9E75';
-const tierLabel = t => {
-  const m={1:['t1','Tier 1'],2:['t2','Tier 2'],3:['t3','Tier 3'],4:['t4','Tier 4']};
-  return `<span class="tb ${m[t][0]}">${m[t][1]}</span>`;
-};
-const recClass = r => r.includes('Increase')?'r1':r.includes('Standard')?'r2':r.includes('Aged')||r.includes('Skip')?'r3':r.includes('Reduce')?'r4':'r5';
-const bar = (val,max,color) => `<div class="sb"><div class="b"><div class="f" style="width:${Math.min(100,val/max*100).toFixed(0)}%;background:${color}"></div></div><span class="sn" style="color:${color}">${val.toFixed(0)}</span></div>`;
-const scorebar = (v,color) => `<div class="sb"><div class="b"><div class="f" style="width:${v}%;background:${color}"></div></div><span class="sn" style="color:${color}">${v}</span></div>`;
+const pct=v=>(v*100).toFixed(1)+'%';
+const sc=s=>s>=65?'#0d8a58':s>=50?'#1a5c96':s>=35?'#a05e12':'#b03030';
+const burnColor=b=>b>=65?'#b03030':b>=50?'#a05e12':b>=35?'#1a5c96':'#0d8a58';
+const tierLabel=t=>{const m={1:['t1','Tier 1'],2:['t2','Tier 2'],3:['t3','Tier 3'],4:['t4','Tier 4']};return `<span class="tb ${m[t][0]}">${m[t][1]}</span>`;};
+const recClass=r=>r.includes('Standard')?'r2':r.includes('Aged')||r.includes('Skip')?'r3':r.includes('Reduce')?'r4':r.includes('Increase')?'r1':'r5';
+const scorebar=(v,color)=>`<div class="sb"><div class="b"><div class="f" style="width:${v}%;background:${color}"></div></div><span class="sn" style="color:${color}">${v}</span></div>`;
 
 function renderDash(){
   const T=D.totals, zips=D.zips;
-  const top10=zips.slice(0,10);
-  const t1=zips.filter(z=>z.tier===1), t2=zips.filter(z=>z.tier===2);
   const highConn=zips.filter(z=>z.conn_rate>=0.04).sort((a,b)=>b.conn_rate-a.conn_rate);
   const highBurn=zips.filter(z=>z.burn_score>=65).sort((a,b)=>b.burn_score-a.burn_score).slice(0,6);
-
   document.getElementById('dash').innerHTML=`
   <div class="mg">
-    <div class="m"><label>Active records</label><div class="v">${T.records.toLocaleString()}</div><div class="s">May 2026 campaign</div></div>
-    <div class="m"><label>Active ZIPs</label><div class="v">${T.zips}</div><div class="s">51 across 5 counties</div></div>
-    <div class="m"><label>Overall connect rate</label><div class="v" style="color:#1D9E75">${pct(T.conn_rate)}</div><div class="s">${T.connected.toLocaleString()} connections</div></div>
-    <div class="m"><label>Confirmed appts</label><div class="v" style="color:#1D9E75">${T.appts}</div><div class="s">Hot handoffs + appt set</div></div>
-    <div class="m"><label>Uncalled records</label><div class="v" style="color:#378ADD">${T.uncalled.toLocaleString()}</div><div class="s">Immediate opportunity</div></div>
-    <div class="m"><label>Tier 1 ZIPs</label><div class="v" style="color:#1D9E75">${T.tier1}</div><div class="s">Call every 14–21 days</div></div>
-    <div class="m"><label>Rec. calls this week</label><div class="v">${T.wk_vol.toLocaleString()}</div></div>
+    <div class="m"><label>Active Records</label><div class="v">${T.records.toLocaleString()}</div><div class="s">May 2026 campaign</div></div>
+    <div class="m"><label>Active ZIPs</label><div class="v">${T.zips}</div><div class="s">5 counties · NJ</div></div>
+    <div class="m"><label>Connect Rate</label><div class="v" style="color:#0d8a58">${pct(T.conn_rate)}</div><div class="s">${T.connected.toLocaleString()} connections</div></div>
+    <div class="m"><label>Confirmed Appts</label><div class="v" style="color:#0d8a58">${T.appts}</div><div class="s">Hot handoffs + appt set</div></div>
+    <div class="m"><label>Uncalled Records</label><div class="v" style="color:#1a5c96">${T.uncalled.toLocaleString()}</div><div class="s">Immediate opportunity</div></div>
+    <div class="m"><label>Tier 1 ZIPs</label><div class="v" style="color:#0d8a58">${T.tier1}</div><div class="s">Call every 14-21 days</div></div>
+    <div class="m"><label>Rec. Calls / Week</label><div class="v">${T.wk_vol.toLocaleString()}</div></div>
   </div>
-
   <div class="g2">
     <div class="card">
-      <div class="ct">Tier distribution — 51 ZIPs</div>
-      ${[[1,'Aggressive',T.tier1,'#1D9E75'],[2,'Steady',T.tier2,'#378ADD'],[3,'Selective',T.tier3,'#EF9F27'],[4,'Pause',T.tier4,'#E24B4A']].map(([n,l,c,col])=>`
-        <div style="margin-bottom:10px">
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--color-text-secondary)">Tier ${n} — ${l}</span><span style="font-weight:500">${c} ZIPs</span></div>
-          <div style="height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden"><div style="width:${(c/51*100).toFixed(0)}%;height:100%;background:${col};border-radius:3px"></div></div>
+      <div class="ct">Tier Distribution — 51 ZIPs</div>
+      ${[[1,'Aggressive',T.tier1,'#1ece8a'],[2,'Steady',T.tier2,'#3b82c4'],[3,'Selective',T.tier3,'#e8922a'],[4,'Pause',T.tier4,'#dc4545']].map(([n,l,c,col])=>`
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+            <span style="color:var(--text-secondary)">Tier ${n} — ${l}</span>
+            <span style="font-weight:700;color:${col}">${c} ZIPs</span>
+          </div>
+          <div style="height:6px;background:#edf1f6;border-radius:3px;overflow:hidden">
+            <div style="width:${(c/51*100).toFixed(0)}%;height:100%;background:${col};border-radius:3px"></div>
+          </div>
         </div>`).join('')}
-      <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary)">
-        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px">Action plan connect rates</div>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+        <div style="font-size:10.5px;font-weight:700;color:var(--text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.6px">Action Plan Connect Rates</div>
         ${Object.entries(D.plan_stats).sort((a,b)=>b[1].conn_rate-a[1].conn_rate).map(([k,v])=>`
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12px">
-            <span style="color:var(--color-text-secondary);min-width:80px">${k}</span>
-            <div style="flex:1;height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden"><div style="width:${(v.conn_rate*1000).toFixed(0)}%;height:100%;background:#1D9E75;border-radius:2px"></div></div>
-            <span style="font-weight:500;min-width:35px">${pct(v.conn_rate)}</span>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12.5px">
+            <span style="color:var(--text-secondary);min-width:85px">${k}</span>
+            <div style="flex:1;height:5px;background:#edf1f6;border-radius:3px;overflow:hidden">
+              <div style="width:${(v.conn_rate*1000).toFixed(0)}%;height:100%;background:var(--green);border-radius:3px"></div>
+            </div>
+            <span style="font-weight:700;color:#0d8a58;min-width:36px">${pct(v.conn_rate)}</span>
           </div>`).join('')}
       </div>
     </div>
     <div class="card">
-      <div class="ct">Daily call volume — April–May 2026</div>
-      <div class="cw"><canvas id="dailyChart" role="img" aria-label="Bar chart of daily call volume in April and May 2026">Daily call volume data</canvas></div>
-      <div class="ct" style="margin-top:10px">Connect rate by data age cohort</div>
-      <div class="cw2"><canvas id="decayMiniChart" role="img" aria-label="Connect rate by data age">Decay data</canvas></div>
+      <div class="ct">Daily Call Volume — April–May 2026</div>
+      <div class="cw"><canvas id="dailyChart"></canvas></div>
+      <div class="ct" style="margin-top:20px">Connect Rate by Data Age Cohort</div>
+      <div class="cw2"><canvas id="decayMiniChart"></canvas></div>
     </div>
   </div>
-
   <div class="g2">
     <div class="card">
-      <div class="ct">Top connect rate ZIPs (≥4%)</div>
+      <div class="ct">Top Connect Rate ZIPs (≥4%)</div>
       ${highConn.slice(0,8).map(z=>`<div class="drow">
-        <span style="font-weight:500;min-width:55px">${z.zip}</span>
-        <span style="color:var(--color-text-secondary);flex:1;font-size:11px">${z.city}</span>
-        <span style="font-size:11px;color:var(--color-text-secondary)">${z.total.toLocaleString()} rec</span>
-        <span style="font-weight:500;color:#1D9E75;min-width:38px;text-align:right">${pct(z.conn_rate)}</span>
+        <span style="font-weight:700;min-width:55px;color:var(--navy-1)">${z.zip}</span>
+        <span style="color:var(--text-secondary);flex:1;font-size:12px">${z.city}</span>
+        <span style="font-size:11px;color:var(--text-tertiary)">${z.total.toLocaleString()} rec</span>
+        <span style="font-weight:700;color:#0d8a58;min-width:42px;text-align:right">${pct(z.conn_rate)}</span>
       </div>`).join('')}
     </div>
     <div class="card">
-      <div class="ct">High burn — data refresh needed</div>
+      <div class="ct">High Burn — Data Refresh Needed</div>
       ${highBurn.map(z=>`<div class="drow">
-        <span style="font-weight:500;min-width:55px">${z.zip}</span>
-        <span style="color:var(--color-text-secondary);flex:1;font-size:11px">${z.city}</span>
-        <span style="font-size:11px;color:var(--color-text-secondary)">${pct(z.pct_old)} old data</span>
-        <span style="font-weight:500;color:#E24B4A;min-width:38px;text-align:right">Burn ${z.burn_score}</span>
+        <span style="font-weight:700;min-width:55px;color:var(--navy-1)">${z.zip}</span>
+        <span style="color:var(--text-secondary);flex:1;font-size:12px">${z.city}</span>
+        <span style="font-size:11px;color:var(--text-tertiary)">${pct(z.pct_old)} stale</span>
+        <span style="font-weight:700;color:#b03030;min-width:55px;text-align:right">Burn ${z.burn_score}</span>
       </div>`).join('')}
     </div>
   </div>
-
-  <p class="st">Top 10 ZIPs — where to call today</p>
+  <p class="st">Top 10 ZIPs — Where to Call Today</p>
   <div class="tw"><table>
-    <thead><tr><th>#</th><th>ZIP</th><th>City</th><th>County</th><th>Market Score</th><th>Connect%</th><th>Burn</th><th>Tier</th><th>Uncalled</th><th>Avg Age (days)</th><th>Recommendation</th><th>Wk Vol</th></tr></thead>
-    <tbody>${top10.map((z,i)=>`<tr>
-      <td style="color:var(--color-text-tertiary)">${i+1}</td>
-      <td style="font-weight:500">${z.zip}</td>
-      <td>${z.city}</td>
-      <td style="color:var(--color-text-secondary)">${z.county}</td>
+    <thead><tr><th>#</th><th>ZIP</th><th>City</th><th>County</th><th>Market Score</th><th>Connect%</th><th>Burn</th><th>Tier</th><th>Uncalled</th><th>Avg Age</th><th>Recommendation</th><th>Wk Vol</th></tr></thead>
+    <tbody>${zips.slice(0,10).map((z,i)=>`<tr>
+      <td style="color:var(--text-tertiary);font-weight:600">${i+1}</td>
+      <td style="font-weight:700;color:var(--navy-1)">${z.zip}</td><td>${z.city}</td>
+      <td style="color:var(--text-secondary)">${z.county}</td>
       <td>${scorebar(z.market_score,sc(z.market_score))}</td>
-      <td style="color:#1D9E75;font-weight:500">${pct(z.conn_rate)}</td>
+      <td style="color:#0d8a58;font-weight:700">${pct(z.conn_rate)}</td>
       <td>${scorebar(z.burn_score,burnColor(z.burn_score))}</td>
       <td>${tierLabel(z.tier)}</td>
-      <td style="color:#378ADD;font-weight:500">${z.uncalled}</td>
-      <td style="color:${z.avg_data_age_days>730?'#E24B4A':z.avg_data_age_days>365?'#EF9F27':'var(--color-text-primary)'}">${z.avg_data_age_days}d</td>
-      <td><span class="rec-badge ${recClass(z.rec)}" style="font-size:10px;padding:2px 6px;border-radius:4px">${z.rec}</span></td>
-      <td style="font-weight:500;color:#1D9E75">${z.wk_vol}</td>
+      <td style="color:#1a5c96;font-weight:600">${z.uncalled}</td>
+      <td style="color:${z.avg_data_age_days>730?'#b03030':z.avg_data_age_days>365?'#a05e12':'var(--text-primary)'}">${z.avg_data_age_days}d</td>
+      <td><span class="rec-badge ${recClass(z.rec)}">${z.rec}</span></td>
+      <td style="font-weight:700;color:#0d8a58">${z.wk_vol}</td>
     </tr>`).join('')}</tbody>
   </table></div>`;
-
   dc('dailyChart');
-  const dvLabels = Object.keys(D.daily_vol).map(d=>d.slice(5));
-  const dvData = Object.values(D.daily_vol);
-  const ctx1 = document.getElementById('dailyChart');
-  if(ctx1) charts['dailyChart']=new Chart(ctx1,{type:'bar',data:{labels:dvLabels,datasets:[{label:'Calls',data:dvData,backgroundColor:'#1D9E75',borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}},x:{ticks:{font:{size:9},maxRotation:45,autoSkip:true,maxTicksLimit:12},grid:{display:false}}}}});
-
+  const ctx1=document.getElementById('dailyChart');
+  if(ctx1) charts['dailyChart']=new Chart(ctx1,{type:'bar',data:{labels:Object.keys(D.daily_vol),datasets:[{label:'Calls',data:Object.values(D.daily_vol),backgroundColor:'rgba(30,206,138,0.7)',hoverBackgroundColor:'#1ece8a',borderWidth:0,borderRadius:3}]},options:chartOpts()});
   dc('decayMiniChart');
-  const ctx2 = document.getElementById('decayMiniChart');
-  if(ctx2) charts['decayMiniChart']=new Chart(ctx2,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Connect %',data:D.decay_buckets.map(b=>+(b.conn_rate*100).toFixed(2)),backgroundColor:['#1D9E75','#378ADD','#378ADD','#EF9F27','#EF9F27','#E24B4A'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.1)'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
+  const ctx2=document.getElementById('decayMiniChart');
+  if(ctx2) charts['decayMiniChart']=new Chart(ctx2,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Connect%',data:D.decay_buckets.map(b=>+(b.conn_rate*100).toFixed(2)),backgroundColor:['#1ece8a','#3b82c4','#3b82c4','#e8922a','#e8922a','#dc4545'],borderWidth:0,borderRadius:3}]},options:chartOpts({scales:{y:{beginAtZero:true,grid:{color:CG},ticks:{callback:v=>v+'%',color:'#4a6278'},border:{display:false}},x:{grid:{display:false},ticks:{color:'#4a6278'},border:{display:false}}}})});
 }
 
 function renderZip(){
@@ -213,81 +353,68 @@ function renderZip(){
   const countyF=(document.getElementById('countyF2')||{}).value||'';
   const clsF=(document.getElementById('clsF2')||{}).value||'';
   const counties=[...new Set(D.zips.map(z=>z.county))].sort();
-  let filtered=D.zips.filter(z=>(!tierF||String(z.tier)===tierF)&&(!countyF||z.county===countyF)&&(!clsF||z.cls===clsF));
-  filtered=[...filtered].sort((a,b)=>sortDir*(a[sortCol]>b[sortCol]?1:a[sortCol]<b[sortCol]?-1:0));
-
+  let filtered=[...D.zips.filter(z=>(!tierF||String(z.tier)===tierF)&&(!countyF||z.county===countyF)&&(!clsF||z.cls===clsF))].sort((a,b)=>sortDir*(a[sortCol]>b[sortCol]?1:a[sortCol]<b[sortCol]?-1:0));
   document.getElementById('zip').innerHTML=`
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
-    <p class="st" style="margin:0">All ZIP scores — ${filtered.length} ZIPs</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <p class="st" style="margin:0">All ZIP Scores — ${filtered.length} ZIPs</p>
     <div class="fl" style="margin:0">
-      <select id="tierF2" onchange="renderZip()"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+      <select id="tierF2" onchange="renderZip()"><option value="">All tiers</option><option>1</option><option>2</option><option>3</option></select>
       <select id="countyF2" onchange="renderZip()"><option value="">All counties</option>${counties.map(c=>`<option ${countyF===c?'selected':''}>${c}</option>`).join('')}</select>
       <select id="clsF2" onchange="renderZip()"><option value="">All classes</option><option value="A">Class A</option><option value="B">Class B</option><option value="C">Class C</option></select>
     </div>
   </div>
   <div class="tw"><table>
-    <thead><tr>
-      <th onclick="sortTable('zip')">ZIP</th><th onclick="sortTable('city')">City</th><th onclick="sortTable('county')">County</th>
-      <th onclick="sortTable('market_score')">Market Score ↕</th><th onclick="sortTable('conn_rate')">Connect%</th>
-      <th onclick="sortTable('vm_rate')">VM%</th><th onclick="sortTable('na_rate')">NA%</th>
-      <th onclick="sortTable('bn_rate')">Bad#%</th><th onclick="sortTable('burn_score')">Burn</th>
-      <th onclick="sortTable('fresh_score')">Fresh</th><th onclick="sortTable('tier')">Tier</th>
-      <th onclick="sortTable('total')">Records</th><th onclick="sortTable('uncalled')">Uncalled</th>
-      <th onclick="sortTable('avg_data_age_days')">Avg Age</th><th>Rec</th><th onclick="sortTable('wk_vol')">Wk Vol</th>
-    </tr></thead>
+    <thead><tr><th onclick="sortTable('zip')">ZIP</th><th onclick="sortTable('city')">City</th><th onclick="sortTable('county')">County</th><th onclick="sortTable('market_score')">Market ↕</th><th onclick="sortTable('conn_rate')">Connect%</th><th onclick="sortTable('vm_rate')">VM%</th><th onclick="sortTable('na_rate')">NA%</th><th onclick="sortTable('bn_rate')">Bad#%</th><th onclick="sortTable('burn_score')">Burn</th><th onclick="sortTable('fresh_score')">Fresh</th><th onclick="sortTable('tier')">Tier</th><th onclick="sortTable('total')">Records</th><th onclick="sortTable('uncalled')">Uncalled</th><th onclick="sortTable('avg_data_age_days')">Avg Age</th><th>Rec</th><th onclick="sortTable('wk_vol')">Wk Vol</th></tr></thead>
     <tbody>${filtered.map(z=>`<tr>
-      <td style="font-weight:500">${z.zip}</td><td>${z.city}</td>
-      <td style="color:var(--color-text-secondary)">${z.county}</td>
+      <td style="font-weight:700;color:var(--navy-1)">${z.zip}</td><td>${z.city}</td>
+      <td style="color:var(--text-secondary)">${z.county}</td>
       <td>${scorebar(z.market_score,sc(z.market_score))}</td>
-      <td style="color:#1D9E75;font-weight:500">${pct(z.conn_rate)}</td>
-      <td style="color:var(--color-text-secondary)">${pct(z.vm_rate)}</td>
-      <td style="color:var(--color-text-secondary)">${pct(z.na_rate)}</td>
-      <td style="color:${z.bn_rate>0.005?'#E24B4A':z.bn_rate>0.003?'#EF9F27':'var(--color-text-primary)'}">${pct(z.bn_rate)}</td>
+      <td style="color:#0d8a58;font-weight:700">${pct(z.conn_rate)}</td>
+      <td style="color:var(--text-secondary)">${pct(z.vm_rate)}</td>
+      <td style="color:var(--text-secondary)">${pct(z.na_rate)}</td>
+      <td style="color:${z.bn_rate>0.005?'#b03030':z.bn_rate>0.003?'#a05e12':'var(--text-primary)'}">${pct(z.bn_rate)}</td>
       <td>${scorebar(z.burn_score,burnColor(z.burn_score))}</td>
       <td>${scorebar(z.fresh_score,sc(z.fresh_score))}</td>
       <td>${tierLabel(z.tier)}</td>
       <td>${z.total.toLocaleString()}</td>
-      <td style="color:#378ADD;font-weight:500">${z.uncalled}</td>
-      <td style="color:${z.avg_data_age_days>730?'#E24B4A':z.avg_data_age_days>365?'#EF9F27':'var(--color-text-primary)'}">${z.avg_data_age_days}d</td>
-      <td><span class="rec-badge ${recClass(z.rec)}" style="font-size:10px;padding:2px 6px;border-radius:4px">${z.rec}</span></td>
-      <td style="font-weight:500;color:#1D9E75">${z.wk_vol}</td>
+      <td style="color:#1a5c96;font-weight:600">${z.uncalled}</td>
+      <td style="color:${z.avg_data_age_days>730?'#b03030':z.avg_data_age_days>365?'#a05e12':'var(--text-primary)'}">${z.avg_data_age_days}d</td>
+      <td><span class="rec-badge ${recClass(z.rec)}">${z.rec}</span></td>
+      <td style="font-weight:700;color:#0d8a58">${z.wk_vol}</td>
     </tr>`).join('')}</tbody>
   </table></div>`;
 }
 
-function sortTable(col){
-  if(sortCol===col) sortDir*=-1; else{sortCol=col;sortDir=-1;}
-  renderZip();
-}
+function sortTable(col){if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=-1;}renderZip();}
 
 function renderBurn(){
   const sorted=[...D.zips].sort((a,b)=>b.burn_score-a.burn_score);
   const highBurn=sorted.filter(z=>z.burn_score>=65);
   const midBurn=sorted.filter(z=>z.burn_score>=50&&z.burn_score<65);
   document.getElementById('burn').innerHTML=`
-  <p class="st">Data fatigue & burn analysis</p>
+  <p class="st">Data Fatigue & Burn Analysis</p>
   <div class="mg">
-    <div class="m"><label>High burn ZIPs</label><div class="v" style="color:#E24B4A">${highBurn.length}</div><div class="s">Score 65+</div></div>
-    <div class="m"><label>Moderate burn ZIPs</label><div class="v" style="color:#EF9F27">${midBurn.length}</div><div class="s">Score 50–64</div></div>
-    <div class="m"><label>Dataset VM rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.voicemail,0)/D.totals.records)}</div><div class="s">voicemail</div></div>
-    <div class="m"><label>No-answer rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.no_answer,0)/D.totals.records)}</div></div>
-    <div class="m"><label>Uncalled records</label><div class="v" style="color:#378ADD">${D.totals.uncalled.toLocaleString()}</div><div class="s">still available</div></div>
-    <div class="m"><label>Overall bad# rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.bad_number,0)/D.totals.records)}</div></div>
+    <div class="m"><label>High Burn ZIPs</label><div class="v" style="color:#b03030">${highBurn.length}</div><div class="s">Score 65+</div></div>
+    <div class="m"><label>Moderate Burn ZIPs</label><div class="v" style="color:#a05e12">${midBurn.length}</div><div class="s">Score 50–64</div></div>
+    <div class="m"><label>Dataset VM Rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.voicemail,0)/D.totals.records)}</div><div class="s">voicemail rate</div></div>
+    <div class="m"><label>No-Answer Rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.no_answer,0)/D.totals.records)}</div></div>
+    <div class="m"><label>Uncalled Records</label><div class="v" style="color:#1a5c96">${D.totals.uncalled.toLocaleString()}</div><div class="s">still available</div></div>
+    <div class="m"><label>Overall Bad# Rate</label><div class="v">${pct(D.zips.reduce((a,z)=>a+z.bad_number,0)/D.totals.records)}</div></div>
   </div>
-  ${highBurn.length?`<div class="al aw"><i class="ti ti-flame"></i><div><strong>${highBurn.length} ZIPs have elevated burn scores.</strong> These lists have been heavily dialed on aged data. Action: Skip-trace, pull fresh phone data, or cool the list for 30–60 days before next cycle. ZIPs: ${highBurn.map(z=>z.zip+' ('+z.city+')').join(', ')}</div></div>`:''}
+  ${highBurn.length?`<div class="al aw"><div><strong>${highBurn.length} ZIPs have elevated burn scores.</strong> These lists have been heavily dialed on aged data. Action: Skip-trace, pull fresh phone data, or cool the list 30–60 days before next cycle. ZIPs: ${highBurn.map(z=>z.zip+' ('+z.city+')').join(', ')}</div></div>`:''}
   <div class="tw"><table>
-    <thead><tr><th>ZIP</th><th>City</th><th>Burn Score</th><th>Fatigue Score</th><th>VM%</th><th>No-Answer%</th><th>Bad#%</th><th>DNC%</th><th>% Stale Data</th><th>Avg Data Age</th><th>Action</th></tr></thead>
+    <thead><tr><th>ZIP</th><th>City</th><th>Burn Score</th><th>Fatigue</th><th>VM%</th><th>NA%</th><th>Bad#%</th><th>DNC%</th><th>% Stale</th><th>Avg Age</th><th>Action</th></tr></thead>
     <tbody>${sorted.map(z=>`<tr>
-      <td style="font-weight:500">${z.zip}</td><td>${z.city}</td>
+      <td style="font-weight:700;color:var(--navy-1)">${z.zip}</td><td>${z.city}</td>
       <td>${scorebar(z.burn_score,burnColor(z.burn_score))}</td>
       <td>${scorebar(z.fatigue,burnColor(z.fatigue))}</td>
-      <td style="color:var(--color-text-secondary)">${pct(z.vm_rate)}</td>
-      <td style="color:var(--color-text-secondary)">${pct(z.na_rate)}</td>
-      <td style="color:${z.bn_rate>0.005?'#E24B4A':z.bn_rate>0.003?'#EF9F27':'var(--color-text-primary)'}">${pct(z.bn_rate)}</td>
-      <td style="color:${z.dnc_rate>0.002?'#E24B4A':'var(--color-text-primary)'}">${pct(z.dnc_rate)}</td>
-      <td style="color:${z.pct_old>0.6?'#E24B4A':z.pct_old>0.4?'#EF9F27':'var(--color-text-primary)'}">${pct(z.pct_old)}</td>
-      <td style="color:${z.avg_data_age_days>730?'#E24B4A':z.avg_data_age_days>365?'#EF9F27':'var(--color-text-primary)'}">${z.avg_data_age_days}d</td>
-      <td style="font-size:11px"><span class="rec-badge ${recClass(z.rec)}" style="padding:2px 6px;border-radius:4px">${z.rec}</span></td>
+      <td style="color:var(--text-secondary)">${pct(z.vm_rate)}</td>
+      <td style="color:var(--text-secondary)">${pct(z.na_rate)}</td>
+      <td style="color:${z.bn_rate>0.005?'#b03030':z.bn_rate>0.003?'#a05e12':'var(--text-primary)'}">${pct(z.bn_rate)}</td>
+      <td style="color:${z.dnc_rate>0.002?'#b03030':'var(--text-primary)'}">${pct(z.dnc_rate)}</td>
+      <td style="color:${z.pct_old>0.6?'#b03030':z.pct_old>0.4?'#a05e12':'var(--text-primary)'}">${pct(z.pct_old)}</td>
+      <td style="color:${z.avg_data_age_days>730?'#b03030':z.avg_data_age_days>365?'#a05e12':'var(--text-primary)'}">${z.avg_data_age_days}d</td>
+      <td><span class="rec-badge ${recClass(z.rec)}">${z.rec}</span></td>
     </tr>`).join('')}</tbody>
   </table></div>`;
 }
@@ -295,30 +422,29 @@ function renderBurn(){
 function renderCadence(){
   const tiers={1:[],2:[],3:[],4:[]};
   D.zips.forEach(z=>tiers[z.tier].push(z));
-  const twv = D.totals.wk_vol;
   document.getElementById('cadence').innerHTML=`
-  <p class="st">Weekly call cadence plan</p>
+  <p class="st">Weekly Call Cadence Plan</p>
   <div class="mg">
-    <div class="m"><label>Total calls this week</label><div class="v" style="color:#1D9E75">${twv.toLocaleString()}</div></div>
-    <div class="m"><label>Tier 1 — 14–21 days</label><div class="v">${tiers[1].length}</div><div class="s">${tiers[1].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
-    <div class="m"><label>Tier 2 — 30–45 days</label><div class="v">${tiers[2].length}</div><div class="s">${tiers[2].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
-    <div class="m"><label>Tier 3 — 60–90 days</label><div class="v">${tiers[3].length}</div><div class="s">${tiers[3].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
-    <div class="m"><label>Tier 4 — Paused</label><div class="v" style="color:#E24B4A">${tiers[4].length}</div></div>
+    <div class="m"><label>Total Calls This Week</label><div class="v" style="color:#0d8a58">${D.totals.wk_vol.toLocaleString()}</div></div>
+    <div class="m"><label>Tier 1 — 14-21 days</label><div class="v">${tiers[1].length}</div><div class="s">${tiers[1].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
+    <div class="m"><label>Tier 2 — 30-45 days</label><div class="v">${tiers[2].length}</div><div class="s">${tiers[2].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
+    <div class="m"><label>Tier 3 — 60-90 days</label><div class="v">${tiers[3].length}</div><div class="s">${tiers[3].reduce((a,z)=>a+z.wk_vol,0).toLocaleString()} calls</div></div>
+    <div class="m"><label>Tier 4 — Paused</label><div class="v" style="color:#b03030">${tiers[4].length}</div></div>
   </div>
   <div class="g2">
     ${[1,2,3,4].map(t=>{
       const zips=tiers[t];
-      const labels={1:'Tier 1 — Call every 14–21 days',2:'Tier 2 — Call every 30–45 days',3:'Tier 3 — Call every 60–90 days',4:'Tier 4 — Pause until refresh'};
+      const labels={1:'Tier 1 — Call every 14-21 days',2:'Tier 2 — Call every 30-45 days',3:'Tier 3 — Call every 60-90 days',4:'Tier 4 — Pause until refresh'};
       const cls={1:'t1',2:'t2',3:'t3',4:'t4'};
       return `<div class="card">
         <div class="ct"><span class="tb ${cls[t]}">${labels[t]}</span></div>
         ${zips.slice(0,10).map(z=>`<div class="drow">
-          <span style="font-weight:500;min-width:55px">${z.zip}</span>
-          <span style="color:var(--color-text-secondary);flex:1;font-size:11px">${z.city}</span>
-          <span style="font-size:11px;color:${z.conn_rate>=0.035?'#1D9E75':'var(--color-text-secondary)'}">${pct(z.conn_rate)}</span>
-          <span style="font-weight:500;color:#1D9E75;min-width:50px;text-align:right">${z.wk_vol} calls</span>
+          <span style="font-weight:700;min-width:55px;color:var(--navy-1)">${z.zip}</span>
+          <span style="color:var(--text-secondary);flex:1;font-size:12px">${z.city}</span>
+          <span style="font-size:12px;color:${z.conn_rate>=0.035?'#0d8a58':'var(--text-secondary)'}">${pct(z.conn_rate)}</span>
+          <span style="font-weight:700;color:#0d8a58;min-width:55px;text-align:right">${z.wk_vol} calls</span>
         </div>`).join('')}
-        ${zips.length>10?`<p style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px">+${zips.length-10} more ZIPs</p>`:''}
+        ${zips.length>10?`<p style="font-size:11px;color:var(--text-tertiary);margin-top:8px">+${zips.length-10} more ZIPs</p>`:''}
       </div>`;
     }).join('')}
   </div>`;
@@ -326,111 +452,70 @@ function renderCadence(){
 
 function renderDecay(){
   document.getElementById('decay').innerHTML=`
-  <p class="st">Data decay model</p>
-  <div class="al ai"><i class="ti ti-info-circle"></i><div><strong>Key finding:</strong> Connect rates in this dataset are remarkably stable across data ages — 2.3% to 3.1%. Older data (36+ months) actually shows slightly <em>higher</em> connect rates (3.1%) than brand-new records (2.3%). This means your 90-DAY recycle cadence is well-calibrated. The real decay signals are bad number accumulation and data saturation, not age alone.</div></div>
-  <div class="g2" style="margin-bottom:1.5rem">
-    <div class="card">
-      <div class="ct">Connect rate by data creation age</div>
-      <div class="cw"><canvas id="decayChart" role="img" aria-label="Connect rate by data age cohort">Decay model data</canvas></div>
-    </div>
-    <div class="card">
-      <div class="ct">Volume by data age cohort</div>
-      <div class="cw"><canvas id="volChart" role="img" aria-label="Record volume by data age">Volume by age</canvas></div>
-    </div>
+  <p class="st">Data Decay Model</p>
+  <div class="al ai"><div><strong>Key finding:</strong> Connect rates are remarkably stable across data ages (2.3%–3.1%). Older data (36+ months) actually outperforms fresh records. Your 90-DAY recycle cadence is well-calibrated. Real decay signals are bad number accumulation and list saturation — not age alone.</div></div>
+  <div class="g2" style="margin-bottom:22px">
+    <div class="card"><div class="ct">Connect Rate by Data Age</div><div class="cw"><canvas id="decayChart"></canvas></div></div>
+    <div class="card"><div class="ct">Volume by Data Age Cohort</div><div class="cw"><canvas id="volChart"></canvas></div></div>
   </div>
-  <p class="st" style="font-size:13px;margin-bottom:.75rem">Decay signals by cohort</p>
+  <p class="st" style="font-size:14px">Decay Signals by Cohort</p>
   <div class="tw"><table>
     <thead><tr><th>Data Age</th><th>Records</th><th>% of Dataset</th><th>Connect Rate</th><th>Signal</th><th>Implication</th></tr></thead>
-    <tbody>
-      ${D.decay_buckets.map(b=>{
-        const pctDataset = (b.total/D.totals.records*100).toFixed(1);
-        const sig = b.conn_rate>=0.031?'Strong':b.conn_rate>=0.028?'Solid':b.conn_rate>=0.023?'Moderate':'Weak';
-        const sigColor = b.conn_rate>=0.031?'#1D9E75':b.conn_rate>=0.028?'#378ADD':b.conn_rate>=0.023?'#EF9F27':'#E24B4A';
-        const impl = b.label==='0\u20133 months'?'Fresh adds just loaded — still warming up':
-                     b.label==='3\u20136 months'?'Recently activated — monitor closely':
-                     b.label==='6\u201312 months'?'In active recycle window — keep calling':
-                     b.label==='12\u201324 months'?'Mature data — productive at 90-day cadence':
-                     b.label==='24\u201336 months'?'Aged but performing — skip-trace recommended':
-                     'Old list — surprisingly strong, validate phone data';
-        return `<tr>
-          <td style="font-weight:500">${b.label}</td>
-          <td>${b.total.toLocaleString()}</td>
-          <td>${pctDataset}%</td>
-          <td style="color:${sigColor};font-weight:500">${pct(b.conn_rate)}</td>
-          <td style="color:${sigColor};font-weight:500">${sig}</td>
-          <td style="font-size:11px;color:var(--color-text-secondary)">${impl}</td>
-        </tr>`;
-      }).join('')}
-    </tbody>
+    <tbody>${D.decay_buckets.map(b=>{
+      const sigColor=b.conn_rate>=0.031?'#0d8a58':b.conn_rate>=0.028?'#1a5c96':b.conn_rate>=0.023?'#a05e12':'#b03030';
+      const sig=b.conn_rate>=0.031?'Strong':b.conn_rate>=0.028?'Solid':b.conn_rate>=0.023?'Moderate':'Weak';
+      const impl={0:'Fresh adds just loaded — warming up',90:'Recently activated — monitor closely',180:'Active recycle window — keep calling',365:'Mature data — productive at 90-day cadence',730:'Aged but performing — skip-trace recommended',1095:'Old list — surprisingly strong'}[b.min]||'Review';
+      return `<tr><td style="font-weight:600">${b.label}</td><td>${b.total.toLocaleString()}</td><td>${(b.total/D.totals.records*100).toFixed(1)}%</td><td style="color:${sigColor};font-weight:700">${pct(b.conn_rate)}</td><td style="color:${sigColor};font-weight:600">${sig}</td><td style="font-size:12px;color:var(--text-secondary)">${impl}</td></tr>`;
+    }).join('')}</tbody>
   </table></div>
-  <div style="margin-top:1rem">
-    <p class="st" style="font-size:13px;margin-bottom:.75rem">Recycle cadence by action plan</p>
+  <div style="margin-top:22px">
+    <p class="st" style="font-size:14px">Recycle Cadence by Action Plan</p>
     <div class="tw"><table>
-      <thead><tr><th>Action Plan</th><th>Records</th><th>Connect Rate</th><th>vs. 90-Day baseline</th><th>Verdict</th></tr></thead>
-      <tbody>
-        ${Object.entries(D.plan_stats).sort((a,b)=>b[1].conn_rate-a[1].conn_rate).map(([k,v])=>{
-          const base=D.plan_stats['90 DAYS']?.conn_rate||0.0318;
-          const diff=((v.conn_rate-base)/base*100).toFixed(0);
-          const verdict = v.conn_rate>=0.031?'Outperforms — keep or extend':v.conn_rate>=0.027?'On-par — maintain cadence':'Underperforms — consider extending to 90 days';
-          return `<tr>
-            <td style="font-weight:500">${k}</td>
-            <td>${v.total.toLocaleString()}</td>
-            <td style="color:${v.conn_rate>=0.03?'#1D9E75':v.conn_rate>=0.025?'#EF9F27':'#E24B4A'};font-weight:500">${pct(v.conn_rate)}</td>
-            <td style="color:${diff>=0?'#1D9E75':'#E24B4A'}">${diff>=0?'+':''}${diff}%</td>
-            <td style="font-size:11px;color:var(--color-text-secondary)">${verdict}</td>
-          </tr>`;
-        }).join('')}
-      </tbody>
+      <thead><tr><th>Action Plan</th><th>Records</th><th>Connect Rate</th><th>vs. 90-Day Baseline</th><th>Verdict</th></tr></thead>
+      <tbody>${Object.entries(D.plan_stats).sort((a,b)=>b[1].conn_rate-a[1].conn_rate).map(([k,v])=>{
+        const diff=((v.conn_rate-(D.plan_stats['90 DAYS']?.conn_rate||0.0318))/(D.plan_stats['90 DAYS']?.conn_rate||0.0318)*100).toFixed(0);
+        return `<tr><td style="font-weight:600">${k}</td><td>${v.total.toLocaleString()}</td><td style="color:${v.conn_rate>=0.03?'#0d8a58':v.conn_rate>=0.025?'#a05e12':'#b03030'};font-weight:700">${pct(v.conn_rate)}</td><td style="color:${diff>=0?'#0d8a58':'#b03030'};font-weight:600">${diff>=0?'+':''}${diff}%</td><td style="font-size:12px;color:var(--text-secondary)">${v.conn_rate>=0.031?'Outperforms — keep or extend':v.conn_rate>=0.027?'On-par — maintain cadence':'Underperforms — consider extending'}</td></tr>`;
+      }).join('')}</tbody>
     </table></div>
   </div>`;
-
   dc('decayChart');
   const ctx3=document.getElementById('decayChart');
-  if(ctx3) charts['decayChart']=new Chart(ctx3,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Connect %',data:D.decay_buckets.map(b=>+(b.conn_rate*100).toFixed(2)),backgroundColor:D.decay_buckets.map(b=>b.conn_rate>=0.031?'#1D9E75':b.conn_rate>=0.028?'#378ADD':b.conn_rate>=0.023?'#EF9F27':'#E24B4A'),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.1)'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
-
+  if(ctx3) charts['decayChart']=new Chart(ctx3,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Connect%',data:D.decay_buckets.map(b=>+(b.conn_rate*100).toFixed(2)),backgroundColor:D.decay_buckets.map(b=>b.conn_rate>=0.031?'#1ece8a':b.conn_rate>=0.028?'#3b82c4':b.conn_rate>=0.023?'#e8922a':'#dc4545'),borderWidth:0,borderRadius:3}]},options:chartOpts({scales:{y:{beginAtZero:true,grid:{color:CG},ticks:{callback:v=>v+'%',color:'#4a6278'},border:{display:false}},x:{grid:{display:false},ticks:{color:'#4a6278'},border:{display:false}}}})});
   dc('volChart');
   const ctx4=document.getElementById('volChart');
-  if(ctx4) charts['volChart']=new Chart(ctx4,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Records',data:D.decay_buckets.map(b=>b.total),backgroundColor:'#378ADD',borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
+  if(ctx4) charts['volChart']=new Chart(ctx4,{type:'bar',data:{labels:D.decay_buckets.map(b=>b.label),datasets:[{label:'Records',data:D.decay_buckets.map(b=>b.total),backgroundColor:'rgba(59,130,196,0.65)',hoverBackgroundColor:'#3b82c4',borderWidth:0,borderRadius:3}]},options:chartOpts()});
 }
 
 function renderCounty(){
   const srcEntries=Object.entries(D.src_stats).sort((a,b)=>b[1].total-a[1].total);
   const countyEntries=Object.entries(D.county_stats).sort((a,b)=>b[1].total-a[1].total);
   document.getElementById('county').innerHTML=`
-  <p class="st">County performance</p>
-  <div class="tw" style="margin-bottom:1.5rem"><table>
-    <thead><tr><th>County</th><th>Records</th><th>Connected</th><th>Connect Rate</th><th>Bad #%</th><th>Confirmed Appts</th><th>Verdict</th></tr></thead>
-    <tbody>${countyEntries.map(([co,s])=>{
-      const verdict = s.conn_rate>=0.033?'Best performer — maximize volume':s.conn_rate>=0.029?'Solid — maintain cadence':'Below avg — review list quality';
-      return `<tr>
-        <td style="font-weight:500">${co}</td>
-        <td>${s.total.toLocaleString()}</td>
-        <td>${s.connected.toLocaleString()}</td>
-        <td style="color:${s.conn_rate>=0.033?'#1D9E75':s.conn_rate>=0.029?'#EF9F27':'#E24B4A'};font-weight:500">${pct(s.conn_rate)}</td>
-        <td style="color:${s.bn_rate>0.003?'#E24B4A':'var(--color-text-primary)'}">${pct(s.bn_rate)}</td>
-        <td>${s.appt}</td>
-        <td style="font-size:11px;color:var(--color-text-secondary)">${verdict}</td>
-      </tr>`;
-    }).join('')}</tbody>
+  <p class="st">County Performance</p>
+  <div class="tw" style="margin-bottom:22px"><table>
+    <thead><tr><th>County</th><th>Records</th><th>Connected</th><th>Connect Rate</th><th>Bad #%</th><th>Appts</th><th>Verdict</th></tr></thead>
+    <tbody>${countyEntries.map(([co,s])=>`<tr>
+      <td style="font-weight:700;color:var(--navy-1)">${co}</td><td>${s.total.toLocaleString()}</td><td>${s.connected.toLocaleString()}</td>
+      <td style="color:${s.conn_rate>=0.033?'#0d8a58':s.conn_rate>=0.029?'#a05e12':'#b03030'};font-weight:700">${pct(s.conn_rate)}</td>
+      <td style="color:${s.bn_rate>0.003?'#b03030':'var(--text-primary)'}">${pct(s.bn_rate)}</td>
+      <td>${s.appt}</td>
+      <td style="font-size:12px;color:var(--text-secondary)">${s.conn_rate>=0.033?'Best performer — maximize volume':s.conn_rate>=0.029?'Solid — maintain cadence':'Below avg — review list quality'}</td>
+    </tr>`).join('')}</tbody>
   </table></div>
-  <p class="st">Data source performance</p>
-  <div class="al as"><i class="ti ti-star"></i><strong>Best source:</strong> GC Data + Propstream + BatchLeads combo has the highest connect rate (4.0%) in this dataset. Best standalone: DataFlik blend (3.1%). Lispendents data significantly underperforms at 1.5% — reduce or eliminate from active campaigns.</div>
+  <p class="st">Data Source Performance</p>
+  <div class="al as"><div><strong>Best source:</strong> GC Data + Propstream + BatchLeads has the highest connect rate (4.0%). Lispendens data significantly underperforms at 1.5% — reduce or eliminate from active campaigns.</div></div>
   <div class="tw"><table>
     <thead><tr><th>Data Source</th><th>Records</th><th>Connected</th><th>Connect Rate</th><th>Bad#%</th><th>Rank</th><th>Action</th></tr></thead>
-    <tbody>${srcEntries.map(([src,s],i)=>{
-      const action = s.conn_rate>=0.038?'Expand — highest performer':s.conn_rate>=0.029?'Maintain — solid performance':s.conn_rate>=0.02?'Monitor — below average':'Reduce allocation — weak performance';
-      return `<tr>
-        <td style="font-size:11px;font-weight:500">${src}</td>
-        <td>${s.total.toLocaleString()}</td>
-        <td>${s.connected.toLocaleString()}</td>
-        <td style="color:${s.conn_rate>=0.035?'#1D9E75':s.conn_rate>=0.028?'#EF9F27':'#E24B4A'};font-weight:500">${pct(s.conn_rate)}</td>
-        <td style="color:${s.bn_rate>0.004?'#E24B4A':'var(--color-text-primary)'}">${pct(s.bn_rate)}</td>
-        <td style="color:var(--color-text-secondary)">#${i+1}</td>
-        <td style="font-size:11px;color:var(--color-text-secondary)">${action}</td>
-      </tr>`;
-    }).join('')}</tbody>
+    <tbody>${srcEntries.map(([src,s],i)=>`<tr>
+      <td style="font-size:12px;font-weight:600">${src}</td><td>${s.total.toLocaleString()}</td><td>${s.connected.toLocaleString()}</td>
+      <td style="color:${s.conn_rate>=0.035?'#0d8a58':s.conn_rate>=0.028?'#a05e12':'#b03030'};font-weight:700">${pct(s.conn_rate)}</td>
+      <td style="color:${s.bn_rate>0.004?'#b03030':'var(--text-primary)'}">${pct(s.bn_rate)}</td>
+      <td style="color:var(--text-tertiary);font-weight:600">#${i+1}</td>
+      <td style="font-size:12px;color:var(--text-secondary)">${s.conn_rate>=0.038?'Expand — highest performer':s.conn_rate>=0.029?'Maintain — solid performance':s.conn_rate>=0.02?'Monitor — below average':'Reduce allocation'}</td>
+    </tr>`).join('')}</tbody>
   </table></div>`;
 }
 
 renderDash();
 </script>
+</body>
+</html>
